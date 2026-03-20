@@ -1,1 +1,19 @@
 Fri Mar 20 09:29:24 GMT 2026: Starting rework agent
+Done. Here's what changed:
+
+**Design overhaul** (936 insertions, 142 deletions):
+- **Swiss/International style** — Inter font, strong type hierarchy (clamp-based h1, uppercase section labels, generous whitespace), clean grid layout, no gradients or rounded-everything
+- **Light/dark mode** — auto-detect via `prefers-color-scheme`, three-way toggle (auto/light/dark) saved to localStorage, tinted neutrals (no pure black/white)
+- **Polkadot pink as subtle accent** — used sparingly for active tab indicator, step numbers, and progress bars; most of the page is neutral
+- **Bonding curve explainer** — 3-sentence description with formula and mini SVG visual on the Create Token tab
+- **Step-by-step onboarding** — 3-column "How it works" section above the wallet bar
+- **Helper text** on all form fields
+- **Theme-aware chart** — reads CSS custom properties for all colors
+
+**Polish fixes**: All spacing on 8px grid, graduated badge uses CSS vars for dark mode, removed redundant styles
+
+**Audit fixes**: ARIA tab pattern (`role="tabpanel"`, `aria-controls`, `aria-labelledby`), keyboard nav on token cards (Enter/Space), canvas `aria-label`, improved tertiary text contrast, `prefers-reduced-motion` support, `:focus-visible` throughout
+
+**Critique fixes**: Visual separation between steps and wallet bar, brand name differentiated in topbar, inline styles moved to stylesheet
+
+**All JS preserved** — ABIs, contract addresses, wallet connection, buy/sell/estimate logic, chart drawing identical.
