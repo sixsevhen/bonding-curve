@@ -11,94 +11,94 @@
 <style>
   /* ── Light theme (default) ── */
   :root {
-    --bg: #faf8f5;
-    --surface: #f0eeeb;
-    --surface-hover: #e8e5e1;
-    --border: #d5d0ca;
+    --bg: #faf9f7;
+    --surface: #f2f0ed;
+    --surface-hover: #eae7e3;
+    --border: #dbd7d1;
     --border-strong: #2d2a26;
     --text: #2d2a26;
-    --text-secondary: #6b6560;
-    --text-tertiary: #857f78;
+    --text-secondary: #5c5650;
+    --text-tertiary: #7d776f;
     --accent: #c90067;
-    --accent-subtle: rgba(201, 0, 103, 0.08);
+    --accent-subtle: rgba(201, 0, 103, 0.06);
     --accent-hover: #a80056;
     --green: #1a7a3a;
-    --green-bg: rgba(26, 122, 58, 0.08);
+    --green-bg: rgba(26, 122, 58, 0.07);
     --red: #c42b1c;
-    --red-bg: rgba(196, 43, 28, 0.08);
-    --chart-bg: #f0eeeb;
-    --chart-grid: #d5d0ca;
-    --chart-label: #857f78;
-    --chart-fill: rgba(201, 0, 103, 0.08);
+    --red-bg: rgba(196, 43, 28, 0.07);
+    --chart-bg: #f2f0ed;
+    --chart-grid: #dbd7d1;
+    --chart-label: #7d776f;
+    --chart-fill: rgba(201, 0, 103, 0.06);
     --chart-dot: #c90067;
     --chart-text: #2d2a26;
-    --info-bg: rgba(45, 42, 38, 0.05);
-    --info-text: #4a6fa5;
-    --gold: #946b1a;
-    --gold-bg: rgba(148, 107, 26, 0.1);
+    --info-bg: rgba(45, 42, 38, 0.04);
+    --info-text: #3d6da6;
+    --gold: #8a6518;
+    --gold-bg: rgba(138, 101, 24, 0.08);
     --focus-ring: rgba(201, 0, 103, 0.4);
   }
 
   /* ── Auto dark (follows system preference) ── */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #1a1917;
-      --surface: #242320;
-      --surface-hover: #2e2d29;
-      --border: #3d3a35;
-      --border-strong: #e8e5e1;
-      --text: #e8e5e1;
-      --text-secondary: #a39e97;
-      --text-tertiary: #736e67;
-      --accent: #f0408a;
-      --accent-subtle: rgba(240, 64, 138, 0.1);
+      --bg: #19181a;
+      --surface: #232225;
+      --surface-hover: #2d2c30;
+      --border: #3b393f;
+      --border-strong: #e5e2de;
+      --text: #e5e2de;
+      --text-secondary: #a19c96;
+      --text-tertiary: #706b65;
+      --accent: #ef4088;
+      --accent-subtle: rgba(239, 64, 136, 0.08);
       --accent-hover: #ff5a9e;
       --green: #4eca6a;
-      --green-bg: rgba(78, 202, 106, 0.1);
-      --red: #f06050;
-      --red-bg: rgba(240, 96, 80, 0.1);
-      --chart-bg: #242320;
-      --chart-grid: #3d3a35;
-      --chart-label: #736e67;
-      --chart-fill: rgba(240, 64, 138, 0.1);
-      --chart-dot: #f0408a;
-      --chart-text: #e8e5e1;
-      --info-bg: rgba(232, 229, 225, 0.05);
-      --gold: #d4a030;
-      --gold-bg: rgba(212, 160, 48, 0.1);
+      --green-bg: rgba(78, 202, 106, 0.08);
+      --red: #ef5f50;
+      --red-bg: rgba(239, 95, 80, 0.08);
+      --chart-bg: #232225;
+      --chart-grid: #3b393f;
+      --chart-label: #706b65;
+      --chart-fill: rgba(239, 64, 136, 0.08);
+      --chart-dot: #ef4088;
+      --chart-text: #e5e2de;
+      --info-bg: rgba(229, 226, 222, 0.04);
       --info-text: #7aadff;
-      --focus-ring: rgba(240, 64, 138, 0.4);
+      --gold: #d4a030;
+      --gold-bg: rgba(212, 160, 48, 0.08);
+      --focus-ring: rgba(239, 64, 136, 0.4);
     }
   }
 
   /* ── Forced dark ── */
   :root[data-theme="dark"] {
-    --bg: #1a1917;
-    --surface: #242320;
-    --surface-hover: #2e2d29;
-    --border: #3d3a35;
-    --border-strong: #e8e5e1;
-    --text: #e8e5e1;
-    --text-secondary: #a39e97;
-    --text-tertiary: #736e67;
-    --accent: #f0408a;
-    --accent-subtle: rgba(240, 64, 138, 0.1);
+    --bg: #19181a;
+    --surface: #232225;
+    --surface-hover: #2d2c30;
+    --border: #3b393f;
+    --border-strong: #e5e2de;
+    --text: #e5e2de;
+    --text-secondary: #a19c96;
+    --text-tertiary: #706b65;
+    --accent: #ef4088;
+    --accent-subtle: rgba(239, 64, 136, 0.08);
     --accent-hover: #ff5a9e;
     --green: #4eca6a;
-    --green-bg: rgba(78, 202, 106, 0.1);
-    --red: #f06050;
-    --red-bg: rgba(240, 96, 80, 0.1);
-    --chart-bg: #242320;
-    --chart-grid: #3d3a35;
-    --chart-label: #736e67;
-    --chart-fill: rgba(240, 64, 138, 0.1);
-    --chart-dot: #f0408a;
-    --chart-text: #e8e5e1;
-    --info-bg: rgba(232, 229, 225, 0.05);
-    --gold: #d4a030;
-    --gold-bg: rgba(212, 160, 48, 0.1);
+    --green-bg: rgba(78, 202, 106, 0.08);
+    --red: #ef5f50;
+    --red-bg: rgba(239, 95, 80, 0.08);
+    --chart-bg: #232225;
+    --chart-grid: #3b393f;
+    --chart-label: #706b65;
+    --chart-fill: rgba(239, 64, 136, 0.08);
+    --chart-dot: #ef4088;
+    --chart-text: #e5e2de;
+    --info-bg: rgba(229, 226, 222, 0.04);
     --info-text: #7aadff;
-    --focus-ring: rgba(240, 64, 138, 0.4);
+    --gold: #d4a030;
+    --gold-bg: rgba(212, 160, 48, 0.08);
+    --focus-ring: rgba(239, 64, 136, 0.4);
   }
 
   /* ── Reset ── */
@@ -110,31 +110,31 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    line-height: 1.5;
+    line-height: 1.55;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
   }
 
   .container {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 32px;
   }
 
   /* ── Typography ── */
   h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 900;
-    line-height: 1;
-    letter-spacing: -1.5px;
+    line-height: 0.95;
+    letter-spacing: -2.5px;
     color: var(--text);
   }
 
   h2 {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.6875rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     color: var(--text-tertiary);
     margin-bottom: 24px;
   }
@@ -150,11 +150,11 @@
     max-width: 65ch;
     color: var(--text-secondary);
     line-height: 1.7;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   code, .mono {
-    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
     font-size: 0.875em;
   }
 
@@ -171,11 +171,18 @@
   .topbar-left {
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 16px;
+  }
+
+  .topbar-brand {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
   }
 
   .topbar-label {
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-tertiary);
@@ -193,16 +200,17 @@
     background: none;
     border: 1px solid var(--border);
     color: var(--text-secondary);
-    padding: 8px 12px;
+    padding: 6px 12px;
     font-family: inherit;
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: 0.6875rem;
+    font-weight: 600;
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s;
     display: flex;
     align-items: center;
     gap: 6px;
+    text-transform: uppercase;
   }
 
   .theme-toggle:hover {
@@ -212,15 +220,15 @@
 
   /* ── Header ── */
   .site-header {
-    padding: 64px 0 48px;
+    padding: 72px 0 56px;
     border-bottom: 2px solid var(--border-strong);
   }
 
   .header-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    margin-top: 32px;
+    gap: 48px;
+    margin-top: 40px;
   }
 
   .header-meta {
@@ -242,12 +250,12 @@
     font-weight: 600;
   }
 
-  /* ── Wallet ── */
+  /* ── Wallet bar ── */
   .wallet-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0;
+    padding: 20px 0;
     border-bottom: 1px solid var(--border);
     gap: 16px;
   }
@@ -256,7 +264,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--text-tertiary);
   }
 
@@ -272,7 +280,7 @@
     font-weight: 600;
     cursor: pointer;
     border: none;
-    padding: 10px 20px;
+    padding: 10px 24px;
     letter-spacing: 0.3px;
     transition: background-color 0.15s, opacity 0.15s;
   }
@@ -300,21 +308,21 @@
 
   button.accent {
     background: var(--accent);
-    color: #faf8f5;
+    color: #faf9f7;
   }
 
   button.accent:hover { background: var(--accent-hover); }
 
   button.buy-btn {
     background: var(--green);
-    color: #faf8f5;
+    color: #faf9f7;
   }
 
   button.buy-btn:hover { opacity: 0.85; }
 
   button.sell-btn {
     background: var(--red);
-    color: #faf8f5;
+    color: #faf9f7;
   }
 
   button.sell-btn:hover { opacity: 0.85; }
@@ -344,7 +352,7 @@
   /* ── Tabs ── */
   .tabs {
     display: flex;
-    margin: 32px 0 0;
+    margin: 40px 0 0;
     border-bottom: 2px solid var(--border-strong);
   }
 
@@ -354,10 +362,10 @@
     border: none;
     cursor: pointer;
     font-family: 'Inter', sans-serif;
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     color: var(--text-tertiary);
     position: relative;
     transition: color 0.15s;
@@ -367,7 +375,7 @@
 
   .tab.active {
     color: var(--text);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .tab.active::after {
@@ -382,7 +390,7 @@
 
   /* ── Tab content ── */
   .tab-content {
-    padding: 40px 0;
+    padding: 48px 0;
   }
 
   .hidden { display: none; }
@@ -395,7 +403,7 @@
     margin-bottom: 24px;
   }
 
-  /* ── Token list cards ── */
+  /* ── Token list ── */
   .token-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -453,11 +461,11 @@
   }
 
   .badge {
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: 0.625rem;
+    font-weight: 700;
     padding: 3px 10px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
   }
 
   .badge.active {
@@ -472,9 +480,9 @@
 
   /* ── Progress bar ── */
   .progress-bar {
-    height: 4px;
+    height: 3px;
     background: var(--border);
-    margin-top: 12px;
+    margin-top: 16px;
     overflow: hidden;
   }
 
@@ -485,15 +493,16 @@
   }
 
   .progress-label {
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     color: var(--text-tertiary);
     margin-top: 8px;
+    letter-spacing: 0.2px;
   }
 
   /* ── Status messages ── */
   .status {
     font-size: 0.8125rem;
-    padding: 10px 16px;
+    padding: 12px 16px;
     margin: 16px 0;
     border-left: 3px solid;
   }
@@ -522,10 +531,10 @@
   .field { margin-bottom: 16px; }
 
   .field label {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.6875rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     color: var(--text-secondary);
     margin-bottom: 8px;
     display: block;
@@ -534,7 +543,7 @@
   .field .helper {
     font-size: 0.75rem;
     color: var(--text-tertiary);
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .grid { display: grid; gap: 16px; }
@@ -556,10 +565,11 @@
   }
 
   .trade-side h3 {
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     margin-bottom: 16px;
+    font-weight: 700;
   }
 
   .trade-side.buy-side h3 { color: var(--green); }
@@ -584,13 +594,13 @@
   .steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    margin: 32px 0;
-    padding-bottom: 32px;
+    margin: 40px 0;
+    padding-bottom: 40px;
     border-bottom: 1px solid var(--border);
   }
 
   .step {
-    padding: 24px;
+    padding: 0 32px;
     border-left: 1px solid var(--border);
   }
 
@@ -600,17 +610,17 @@
   }
 
   .step-num {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    margin-bottom: 8px;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 16px;
   }
 
   .step-title {
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 8px;
     color: var(--text);
   }
@@ -618,7 +628,8 @@
   .step-desc {
     font-size: 0.8125rem;
     color: var(--text-tertiary);
-    line-height: 1.5;
+    line-height: 1.6;
+    max-width: 65ch;
   }
 
   /* ── Empty state ── */
@@ -638,14 +649,45 @@
 
   .actions button { flex: 1; }
 
+  /* ── Curve explainer ── */
+  .curve-explainer {
+    background: var(--info-bg);
+    border-left: 3px solid var(--text-tertiary);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+
+  .curve-explainer p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 65ch;
+  }
+
+  .curve-visual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .curve-visual svg {
+    flex-shrink: 0;
+  }
+
   /* ── Footer ── */
   .site-footer {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     padding: 40px 0 32px;
     border-top: 2px solid var(--border-strong);
-    margin-top: 64px;
-    font-size: 0.75rem;
+    margin-top: 80px;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-tertiary);
@@ -658,7 +700,7 @@
   @media (max-width: 640px) {
     .container { padding: 0 16px; }
 
-    h1 { font-size: 2rem; letter-spacing: -0.5px; }
+    h1 { font-size: 2.25rem; letter-spacing: -1px; }
 
     .header-grid {
       grid-template-columns: 1fr;
@@ -677,12 +719,17 @@
     .step {
       border-left: none;
       border-top: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 20px 0;
     }
 
     .step:first-child {
       border-top: none;
       padding-top: 0;
+    }
+
+    .step-num {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
     }
 
     .trade-grid {
@@ -702,7 +749,7 @@
     .wallet-bar {
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 12px;
     }
 
     .topbar {
@@ -722,7 +769,7 @@
 
     .tab {
       padding: 12px 16px;
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       white-space: nowrap;
     }
 
@@ -754,36 +801,6 @@
   :focus:not(:focus-visible) {
     outline: none;
   }
-
-  /* ── Curve explainer ── */
-  .curve-explainer {
-    background: var(--accent-subtle);
-    border-left: 3px solid var(--accent);
-    padding: 16px 20px;
-    margin-bottom: 24px;
-  }
-
-  .curve-explainer p {
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    max-width: 65ch;
-  }
-
-  .curve-visual {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    font-weight: 500;
-    letter-spacing: 0.3px;
-  }
-
-  .curve-visual svg {
-    flex-shrink: 0;
-  }
 </style>
 </head>
 <body>
@@ -792,7 +809,7 @@
   <!-- Top bar -->
   <div class="topbar">
     <div class="topbar-left">
-      <span class="topbar-label" style="color:var(--text);font-weight:600">Fair Launch Protocol</span>
+      <span class="topbar-brand">Fair Launch Protocol</span>
       <span class="topbar-label">Polkadot Hub EVM</span>
     </div>
     <div class="topbar-right">
@@ -819,17 +836,17 @@
   <!-- How it works -->
   <div class="steps">
     <div class="step">
-      <div class="step-num">Step 01</div>
+      <div class="step-num">01</div>
       <div class="step-title">Connect wallet</div>
       <div class="step-desc">Link your MetaMask to Passet Hub Testnet to start trading.</div>
     </div>
     <div class="step">
-      <div class="step-num">Step 02</div>
+      <div class="step-num">02</div>
       <div class="step-title">Create or select a token</div>
       <div class="step-desc">Launch a new token with custom curve parameters, or pick an existing one.</div>
     </div>
     <div class="step">
-      <div class="step-num">Step 03</div>
+      <div class="step-num">03</div>
       <div class="step-title">Buy and sell on the curve</div>
       <div class="step-desc">Price rises with supply. Early buyers get lower prices. Sell anytime.</div>
     </div>
