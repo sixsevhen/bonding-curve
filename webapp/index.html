@@ -13,8 +13,8 @@
   /* ── Light theme (default) ── */
   :root {
     --bg:             #faf8f5;
-    --surface:        #f2efeb;
-    --surface-hover:  #eae6e0;
+    --surface:        #f0ede8;
+    --surface-hover:  #e8e4de;
     --border:         #d6d1c9;
     --border-strong:  #2d2a26;
     --text:           #2d2a26;
@@ -43,10 +43,10 @@
   /* ── Auto dark (system preference, unless user forced light) ── */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg:             #1a1a1a;
-      --surface:        #232322;
-      --surface-hover:  #2c2c2a;
-      --border:         #3a3937;
+      --bg:             #161615;
+      --surface:        #1e1e1d;
+      --surface-hover:  #282826;
+      --border:         #333230;
       --border-strong:  #c8c4bc;
       --text:           #dbd7cf;
       --text-secondary: #a8a49b;
@@ -55,29 +55,29 @@
       --accent-subtle:  rgba(232, 72, 137, 0.06);
       --accent-hover:   #f25e9e;
       --green:          #4cc266;
-      --green-bg:       rgba(76, 194, 102, 0.07);
+      --green-bg:       rgba(76, 194, 102, 0.08);
       --red:            #e05a4e;
-      --red-bg:         rgba(224, 90, 78, 0.07);
-      --chart-bg:       #1e1e1d;
-      --chart-grid:     #3a3937;
+      --red-bg:         rgba(224, 90, 78, 0.08);
+      --chart-bg:       #1a1a19;
+      --chart-grid:     #333230;
       --chart-label:    #928d85;
-      --chart-fill:     rgba(232, 72, 137, 0.07);
+      --chart-fill:     rgba(232, 72, 137, 0.08);
       --chart-dot:      #e84889;
       --chart-text:     #dbd7cf;
       --info-bg:        rgba(200, 196, 190, 0.04);
       --info-text:      #76a8f8;
       --gold:           #cfa02e;
-      --gold-bg:        rgba(207, 160, 46, 0.07);
+      --gold-bg:        rgba(207, 160, 46, 0.08);
       --focus-ring:     rgba(232, 72, 137, 0.45);
     }
   }
 
   /* ── Forced dark ── */
   :root[data-theme="dark"] {
-    --bg:             #1a1a1a;
-    --surface:        #232322;
-    --surface-hover:  #2c2c2a;
-    --border:         #3a3937;
+    --bg:             #161615;
+    --surface:        #1e1e1d;
+    --surface-hover:  #282826;
+    --border:         #333230;
     --border-strong:  #c8c4bc;
     --text:           #dbd7cf;
     --text-secondary: #a8a49b;
@@ -86,19 +86,19 @@
     --accent-subtle:  rgba(232, 72, 137, 0.06);
     --accent-hover:   #f25e9e;
     --green:          #4cc266;
-    --green-bg:       rgba(76, 194, 102, 0.07);
+    --green-bg:       rgba(76, 194, 102, 0.08);
     --red:            #e05a4e;
-    --red-bg:         rgba(224, 90, 78, 0.07);
-    --chart-bg:       #1e1e1d;
-    --chart-grid:     #3a3937;
+    --red-bg:         rgba(224, 90, 78, 0.08);
+    --chart-bg:       #1a1a19;
+    --chart-grid:     #333230;
     --chart-label:    #928d85;
-    --chart-fill:     rgba(232, 72, 137, 0.07);
+    --chart-fill:     rgba(232, 72, 137, 0.08);
     --chart-dot:      #e84889;
     --chart-text:     #dbd7cf;
     --info-bg:        rgba(200, 196, 190, 0.04);
     --info-text:      #76a8f8;
     --gold:           #cfa02e;
-    --gold-bg:        rgba(207, 160, 46, 0.07);
+    --gold-bg:        rgba(207, 160, 46, 0.08);
     --focus-ring:     rgba(232, 72, 137, 0.45);
   }
 
@@ -112,23 +112,23 @@
     color: var(--text);
     min-height: 100vh;
     line-height: 1.6;
-    font-size: 16px;
+    font-size: 15px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   .container {
-    max-width: 1120px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 32px;
   }
 
   /* ── Typography ── */
   h1 {
-    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-size: clamp(2rem, 6vw, 3.75rem);
     font-weight: 900;
-    line-height: 0.94;
-    letter-spacing: -2.5px;
+    line-height: 0.96;
+    letter-spacing: -2px;
     color: var(--text);
   }
 
@@ -136,13 +136,13 @@
     font-size: 0.6875rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     color: var(--accent);
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   h3 {
-    font-size: 1.0625rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.3;
     color: var(--text);
@@ -152,69 +152,62 @@
     max-width: 65ch;
     color: var(--text-secondary);
     line-height: 1.7;
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 
   code, .mono {
     font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
-    font-size: 0.875em;
+    font-size: 0.85em;
   }
 
-  /* ── Top bar ── */
-  .topbar {
+  /* ── Utility bar ── */
+  .utility-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0;
-    border-bottom: 2px solid var(--border-strong);
-    margin-top: 24px;
+    padding: 12px 0;
+    margin-top: 16px;
     font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
     color: var(--text-tertiary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
   }
 
-  .topbar-left {
+  .utility-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
   }
 
-  .topbar-brand {
+  .utility-brand {
     font-weight: 700;
     color: var(--text);
-    letter-spacing: 0.5px;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.3px;
     text-transform: none;
   }
 
-  .topbar-sep {
-    width: 1px;
-    height: 14px;
+  .utility-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
     background: var(--border);
   }
 
-  .topbar-network {
-    color: var(--text-tertiary);
+  .utility-network {
     font-weight: 500;
     font-size: 0.625rem;
     letter-spacing: 1.5px;
-  }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
   }
 
   /* ── Theme toggle ── */
   .theme-toggle {
     background: none;
     border: 1px solid var(--border);
-    color: var(--text-secondary);
-    padding: 4px 10px;
+    color: var(--text-tertiary);
+    padding: 3px 8px;
     font-family: inherit;
-    font-size: 0.625rem;
+    font-size: 0.5625rem;
     font-weight: 600;
     letter-spacing: 0.5px;
     cursor: pointer;
@@ -230,43 +223,47 @@
     color: var(--text);
   }
 
+  /* ── Divider ── */
+  .divider { border-top: 2px solid var(--border-strong); }
+  .divider-light { border-top: 1px solid var(--border); }
+
   /* ── Header ── */
   .site-header {
-    padding: 64px 0 48px;
-    border-bottom: 2px solid var(--border-strong);
+    padding: 56px 0 40px;
   }
 
   .header-overline {
-    display: block;
-    font-size: 0.6875rem;
+    display: inline-block;
+    font-size: 0.625rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     color: var(--accent);
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
 
-  .header-grid {
+  .header-sub {
     display: grid;
-    grid-template-columns: 1fr 220px;
-    gap: 48px;
-    margin-top: 40px;
+    grid-template-columns: 1fr 200px;
+    gap: 40px;
+    margin-top: 32px;
   }
 
   .header-meta {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 8px;
-    padding-left: 24px;
+    gap: 6px;
+    padding-left: 20px;
     border-left: 1px solid var(--border);
   }
 
   .header-meta-item {
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--text-tertiary);
+    line-height: 1.6;
   }
 
   .header-meta-item strong {
@@ -274,64 +271,58 @@
     font-weight: 600;
   }
 
-  /* ── Steps ── */
-  .steps-section {
-    padding: 48px 0;
-    border-bottom: 2px solid var(--border-strong);
+  /* ── Workflow steps ── */
+  .workflow {
+    padding: 40px 0;
   }
 
-  .steps {
+  .workflow-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
+    counter-reset: step;
   }
 
-  .step {
-    padding: 0 24px;
-    border-left: 2px solid var(--border);
+  .workflow-step {
+    padding: 0 20px;
+    border-left: 1px solid var(--border);
   }
 
-  .step:first-child { border-left: none; padding-left: 0; }
-  .step:last-child { padding-right: 0; }
+  .workflow-step:first-child { border-left: none; padding-left: 0; }
+  .workflow-step:last-child { padding-right: 0; }
 
-  .step-num {
-    font-size: 2rem;
+  .workflow-num {
+    font-size: 1.5rem;
     font-weight: 900;
-    letter-spacing: -1px;
     color: var(--border);
-    margin-bottom: 8px;
     line-height: 1;
-  }
-
-  .step-title {
-    font-size: 0.875rem;
-    font-weight: 700;
     margin-bottom: 8px;
-    color: var(--text);
-    line-height: 1.3;
   }
 
-  .step-desc {
+  .workflow-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .workflow-desc {
     font-size: 0.8125rem;
     color: var(--text-tertiary);
-    line-height: 1.65;
+    line-height: 1.6;
     max-width: 65ch;
   }
 
-  /* ── Wallet bar ── */
+  /* ── Wallet ── */
   .wallet-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
     gap: 16px;
   }
 
   .wallet-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     font-size: 0.8125rem;
     color: var(--text-tertiary);
   }
@@ -348,8 +339,8 @@
     font-weight: 600;
     cursor: pointer;
     border: none;
-    padding: 12px 24px;
-    letter-spacing: 0.3px;
+    padding: 10px 20px;
+    letter-spacing: 0.2px;
     transition: background-color 0.15s, opacity 0.15s;
   }
 
@@ -374,13 +365,6 @@
 
   button.secondary:hover { background: var(--surface-hover); }
 
-  button.accent {
-    background: var(--accent);
-    color: #faf8f5;
-  }
-
-  button.accent:hover { background: var(--accent-hover); }
-
   button.buy-btn {
     background: var(--green);
     color: #faf8f5;
@@ -400,7 +384,7 @@
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 10px 12px;
     font-family: 'Inter', sans-serif;
     font-size: 0.875rem;
     width: 100%;
@@ -418,13 +402,12 @@
   /* ── Tabs ── */
   .tabs {
     display: flex;
-    margin: 0;
-    border-bottom: 2px solid var(--border-strong);
+    gap: 0;
     margin-top: 8px;
   }
 
   .tab {
-    padding: 14px 24px;
+    padding: 12px 20px;
     background: none;
     border: none;
     cursor: pointer;
@@ -448,43 +431,40 @@
   .tab.active::after {
     content: '';
     position: absolute;
-    bottom: -2px;
+    bottom: 0;
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--text);
+    background: var(--accent);
   }
 
   /* ── Tab content ── */
-  .tab-content { padding: 40px 0; }
+  .tab-content { padding: 32px 0 40px; }
   .hidden { display: none; }
 
   /* ── Cards ── */
   .card {
     border: 1px solid var(--border);
     padding: 24px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   /* ── Token list ── */
   .token-card {
     border: 1px solid var(--border);
-    border-left: 3px solid var(--border);
-    padding: 16px 24px;
-    margin-bottom: 4px;
+    padding: 16px 20px;
+    margin-bottom: 2px;
     cursor: pointer;
     transition: border-color 0.15s, background-color 0.15s;
     background: transparent;
   }
 
   .token-card:hover {
-    border-left-color: var(--text-secondary);
     background: var(--surface);
   }
 
   .token-card.selected {
-    border-left-color: var(--accent);
-    border-left-width: 3px;
+    border-color: var(--accent);
     background: var(--accent-subtle);
   }
 
@@ -497,36 +477,37 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
-  .token-name { font-weight: 700; font-size: 1rem; }
+  .token-name { font-weight: 700; font-size: 0.9375rem; }
 
   .token-symbol {
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
     font-weight: 500;
-    margin-left: 8px;
+    margin-left: 6px;
+    font-size: 0.875rem;
   }
 
   .token-stats {
     display: flex;
-    gap: 24px;
-    font-size: 0.8125rem;
+    gap: 20px;
+    font-size: 0.75rem;
     color: var(--text-tertiary);
     flex-wrap: wrap;
   }
 
   .stat-value {
     color: var(--text);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .badge {
     font-size: 0.5625rem;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 2px 6px;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
   }
 
   .badge.active {
@@ -543,7 +524,7 @@
   .progress-bar {
     height: 2px;
     background: var(--border);
-    margin-top: 16px;
+    margin-top: 12px;
     overflow: hidden;
   }
 
@@ -556,16 +537,15 @@
   .progress-label {
     font-size: 0.6875rem;
     color: var(--text-tertiary);
-    margin-top: 8px;
-    letter-spacing: 0.2px;
+    margin-top: 6px;
   }
 
   /* ── Status messages ── */
   .status {
     font-size: 0.8125rem;
-    padding: 12px 16px;
-    margin: 16px 0;
-    border-left: 3px solid;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-left: 2px solid;
   }
 
   .status.info {
@@ -592,19 +572,19 @@
   .field { margin-bottom: 16px; }
 
   .field label {
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     color: var(--text-secondary);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     display: block;
   }
 
   .field .helper {
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     color: var(--text-tertiary);
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .grid { display: grid; gap: 16px; }
@@ -617,15 +597,15 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .trade-side { padding: 24px; }
+  .trade-side { padding: 20px; }
 
   .trade-side:first-child { border-right: 1px solid var(--border); }
 
   .trade-side h3 {
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
     text-transform: uppercase;
     letter-spacing: 2.5px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     font-weight: 700;
   }
 
@@ -635,8 +615,8 @@
   .estimate {
     font-size: 0.8125rem;
     color: var(--text-secondary);
-    padding: 8px 0;
-    min-height: 1.7em;
+    padding: 6px 0;
+    min-height: 1.6em;
     font-weight: 500;
   }
 
@@ -649,14 +629,13 @@
 
   /* ── Curve explainer ── */
   .curve-explainer {
-    border-left: 3px solid var(--border);
-    padding: 24px;
-    margin-bottom: 32px;
-    background: var(--info-bg);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    background: var(--surface);
   }
 
   .curve-explainer p {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--text-secondary);
     line-height: 1.7;
     max-width: 65ch;
@@ -666,8 +645,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 12px;
-    font-size: 0.6875rem;
+    margin-top: 10px;
+    font-size: 0.625rem;
     color: var(--text-tertiary);
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -679,27 +658,25 @@
   /* ── Empty state ── */
   .empty-state {
     text-align: center;
-    padding: 48px 24px;
+    padding: 40px 20px;
     color: var(--text-tertiary);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
-  /* ── Inline-style replacements ── */
   .create-btn { margin-top: 16px; width: 100%; }
-  .refresh-btn { margin-top: 16px; }
+  .refresh-btn { margin-top: 12px; }
   .trade-card { padding: 0; overflow: hidden; }
-  .chart-wrap { padding: 24px 24px 0; }
-  .trade-stats { margin-top: 12px; }
+  .chart-wrap { padding: 20px 20px 0; }
+  .trade-stats { margin-top: 10px; }
   .trade-action { width: 100%; }
 
   /* ── Footer ── */
   .site-footer {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    padding: 32px 0 24px;
-    border-top: 2px solid var(--border-strong);
-    margin-top: 64px;
-    font-size: 0.6875rem;
+    padding: 24px 0 20px;
+    margin-top: 48px;
+    font-size: 0.625rem;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-tertiary);
@@ -719,39 +696,34 @@
   @media (max-width: 640px) {
     .container { padding: 0 16px; }
 
-    h1 { font-size: 2rem; letter-spacing: -1px; }
+    h1 { font-size: 1.875rem; letter-spacing: -1px; }
 
-    .topbar {
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .utility-bar { flex-wrap: wrap; gap: 8px; }
+    .utility-network, .utility-dot { display: none; }
 
-    .topbar-network,
-    .topbar-sep { display: none; }
-
-    .header-grid {
+    .header-sub {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
     .header-meta {
       padding-left: 0;
       border-left: none;
       border-top: 1px solid var(--border);
-      padding-top: 16px;
+      padding-top: 12px;
     }
 
     .grid-2, .grid-3 { grid-template-columns: 1fr; }
 
-    .steps { grid-template-columns: 1fr; }
+    .workflow-grid { grid-template-columns: 1fr; }
 
-    .step {
+    .workflow-step {
       border-left: none;
       border-top: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 14px 0;
     }
 
-    .step:first-child { border-top: none; padding-top: 0; }
+    .workflow-step:first-child { border-top: none; padding-top: 0; }
 
     .trade-grid { grid-template-columns: 1fr; }
 
@@ -768,20 +740,19 @@
     .wallet-bar {
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
     }
 
     .tabs { overflow-x: auto; }
 
     .tab {
-      padding: 12px 16px;
-      font-size: 0.6875rem;
+      padding: 10px 14px;
       white-space: nowrap;
     }
 
     .site-footer {
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 6px;
       text-align: left;
     }
 
@@ -810,56 +781,60 @@
 <body>
 <div class="container">
 
-  <!-- Top bar -->
-  <div class="topbar">
-    <div class="topbar-left">
-      <span class="topbar-brand">Fair Launch Protocol</span>
-      <span class="topbar-sep"></span>
-      <span class="topbar-network">Polkadot Hub EVM</span>
+  <!-- Utility bar -->
+  <div class="utility-bar">
+    <div class="utility-left">
+      <span class="utility-brand">Fair Launch Protocol</span>
+      <span class="utility-dot"></span>
+      <span class="utility-network">Polkadot Hub EVM</span>
     </div>
-    <div class="topbar-right">
-      <button class="theme-toggle" id="themeToggle" onclick="cycleTheme()" aria-label="Toggle theme">
-        <span id="themeIcon">&#9678;</span>
-        <span id="themeLabel">Auto</span>
-      </button>
-    </div>
+    <button class="theme-toggle" id="themeToggle" onclick="cycleTheme()" aria-label="Toggle theme">
+      <span id="themeIcon">&#9678;</span>
+      <span id="themeLabel">Auto</span>
+    </button>
   </div>
+
+  <div class="divider"></div>
 
   <!-- Header -->
   <header class="site-header">
     <span class="header-overline">Permissionless Token Launches</span>
     <h1>Bonding Curve<br>Token Launcher</h1>
-    <div class="header-grid">
+    <div class="header-sub">
       <p class="prose">Fair, permissionless token launches with bonding curve pricing. No presale, no team allocation &mdash; everyone buys on the same curve. When enough liquidity accumulates, the token graduates to a proper AMM pool.</p>
       <div class="header-meta">
-        <span class="header-meta-item">Network: <strong>Passet Hub Testnet</strong></span>
-        <span class="header-meta-item">Chain ID: <strong class="mono">420420421</strong></span>
-        <span class="header-meta-item">Status: <strong id="walletInfo">Not connected</strong></span>
+        <span class="header-meta-item">Network<br><strong>Passet Hub Testnet</strong></span>
+        <span class="header-meta-item">Chain ID<br><strong class="mono">420420421</strong></span>
+        <span class="header-meta-item">Status<br><strong id="walletInfo">Not connected</strong></span>
       </div>
     </div>
   </header>
 
+  <div class="divider"></div>
+
   <!-- How it works -->
-  <section class="steps-section">
+  <section class="workflow">
     <h2>How It Works</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-title">Connect wallet</div>
-        <div class="step-desc">Link your MetaMask to Passet Hub Testnet. You'll need testnet PAS for gas and trading.</div>
+    <div class="workflow-grid">
+      <div class="workflow-step">
+        <div class="workflow-num">1</div>
+        <div class="workflow-title">Connect wallet</div>
+        <div class="workflow-desc">Link your MetaMask to Passet Hub Testnet. You'll need testnet PAS for gas and trading.</div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-title">Create or select a token</div>
-        <div class="step-desc">Launch a new token with custom curve parameters, or pick an existing one to trade.</div>
+      <div class="workflow-step">
+        <div class="workflow-num">2</div>
+        <div class="workflow-title">Create or select a token</div>
+        <div class="workflow-desc">Launch a new token with custom curve parameters, or pick an existing one to trade.</div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-title">Buy and sell on the curve</div>
-        <div class="step-desc">Price rises with supply. Early buyers get lower prices. Sell back anytime along the same curve.</div>
+      <div class="workflow-step">
+        <div class="workflow-num">3</div>
+        <div class="workflow-title">Buy and sell on the curve</div>
+        <div class="workflow-desc">Price rises with supply. Early buyers get lower prices. Sell back anytime along the same curve.</div>
       </div>
     </div>
   </section>
+
+  <div class="divider"></div>
 
   <!-- Wallet bar -->
   <div class="wallet-bar">
@@ -868,6 +843,8 @@
     </div>
     <button class="primary" id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
   </div>
+
+  <div class="divider-light"></div>
 
   <!-- Status -->
   <div id="statusMsg" aria-live="polite"></div>
@@ -878,6 +855,7 @@
     <button class="tab" role="tab" id="tab-btn-create" aria-selected="false" aria-controls="tab-create" onclick="showTab('create')">Create Token</button>
     <button class="tab" role="tab" id="tab-btn-trade" aria-selected="false" aria-controls="tab-trade" onclick="showTab('trade')">Trade</button>
   </div>
+  <div class="divider"></div>
 
   <!-- LAUNCHES TAB -->
   <div id="tab-launches" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-launches">
@@ -974,6 +952,7 @@
   </div>
 
   <!-- Footer -->
+  <div class="divider"></div>
   <footer class="site-footer">
     <span>Fair Launch Protocol</span>
     <span>Built on Polkadot Hub EVM</span>
