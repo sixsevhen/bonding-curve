@@ -17,3 +17,5 @@ Done. Here's what changed:
 **Critique fixes**: Visual separation between steps and wallet bar, brand name differentiated in topbar, inline styles moved to stylesheet
 
 **All JS preserved** — ABIs, contract addresses, wallet connection, buy/sell/estimate logic, chart drawing identical.
+Fri Mar 20 09:37:25 GMT 2026: Waiting 2min before restart...
+Fri Mar 20 09:39:25 GMT 2026: Starting rework agent
