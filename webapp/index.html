@@ -4,212 +4,942 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fair Launch Protocol — Bonding Curve Token Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
 <style>
+  /* ── Light theme (default) ── */
   :root {
-    --bg: #0a0a0f;
-    --surface: #12121a;
-    --border: #1e1e2e;
-    --text: #e0e0e8;
-    --muted: #6b6b80;
-    --accent: #e6007a;
-    --accent2: #552bbf;
-    --green: #00c853;
-    --red: #ff1744;
+    --bg: #faf8f5;
+    --surface: #f0eeeb;
+    --surface-hover: #e8e5e1;
+    --border: #d5d0ca;
+    --border-strong: #2d2a26;
+    --text: #2d2a26;
+    --text-secondary: #6b6560;
+    --text-tertiary: #857f78;
+    --accent: #c90067;
+    --accent-subtle: rgba(201, 0, 103, 0.08);
+    --accent-hover: #a80056;
+    --green: #1a7a3a;
+    --green-bg: rgba(26, 122, 58, 0.08);
+    --red: #c42b1c;
+    --red-bg: rgba(196, 43, 28, 0.08);
+    --chart-bg: #f0eeeb;
+    --chart-grid: #d5d0ca;
+    --chart-label: #857f78;
+    --chart-fill: rgba(201, 0, 103, 0.08);
+    --chart-dot: #c90067;
+    --chart-text: #2d2a26;
+    --info-bg: rgba(45, 42, 38, 0.05);
+    --info-text: #4a6fa5;
+    --gold: #946b1a;
+    --gold-bg: rgba(148, 107, 26, 0.1);
+    --focus-ring: rgba(201, 0, 103, 0.4);
   }
-  * { margin:0; padding:0; box-sizing:border-box; }
+
+  /* ── Auto dark (follows system preference) ── */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1917;
+      --surface: #242320;
+      --surface-hover: #2e2d29;
+      --border: #3d3a35;
+      --border-strong: #e8e5e1;
+      --text: #e8e5e1;
+      --text-secondary: #a39e97;
+      --text-tertiary: #736e67;
+      --accent: #f0408a;
+      --accent-subtle: rgba(240, 64, 138, 0.1);
+      --accent-hover: #ff5a9e;
+      --green: #4eca6a;
+      --green-bg: rgba(78, 202, 106, 0.1);
+      --red: #f06050;
+      --red-bg: rgba(240, 96, 80, 0.1);
+      --chart-bg: #242320;
+      --chart-grid: #3d3a35;
+      --chart-label: #736e67;
+      --chart-fill: rgba(240, 64, 138, 0.1);
+      --chart-dot: #f0408a;
+      --chart-text: #e8e5e1;
+      --info-bg: rgba(232, 229, 225, 0.05);
+      --gold: #d4a030;
+      --gold-bg: rgba(212, 160, 48, 0.1);
+      --info-text: #7aadff;
+      --focus-ring: rgba(240, 64, 138, 0.4);
+    }
+  }
+
+  /* ── Forced dark ── */
+  :root[data-theme="dark"] {
+    --bg: #1a1917;
+    --surface: #242320;
+    --surface-hover: #2e2d29;
+    --border: #3d3a35;
+    --border-strong: #e8e5e1;
+    --text: #e8e5e1;
+    --text-secondary: #a39e97;
+    --text-tertiary: #736e67;
+    --accent: #f0408a;
+    --accent-subtle: rgba(240, 64, 138, 0.1);
+    --accent-hover: #ff5a9e;
+    --green: #4eca6a;
+    --green-bg: rgba(78, 202, 106, 0.1);
+    --red: #f06050;
+    --red-bg: rgba(240, 96, 80, 0.1);
+    --chart-bg: #242320;
+    --chart-grid: #3d3a35;
+    --chart-label: #736e67;
+    --chart-fill: rgba(240, 64, 138, 0.1);
+    --chart-dot: #f0408a;
+    --chart-text: #e8e5e1;
+    --info-bg: rgba(232, 229, 225, 0.05);
+    --gold: #d4a030;
+    --gold-bg: rgba(212, 160, 48, 0.1);
+    --info-text: #7aadff;
+    --focus-ring: rgba(240, 64, 138, 0.4);
+  }
+
+  /* ── Reset ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── Base ── */
   body {
-    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    line-height: 1.6;
+    line-height: 1.5;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
   }
-  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 30px;
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
   }
-  h1 { font-size: 1.4em; }
-  h1 span { color: var(--accent); }
-  h2 { font-size: 1.1em; margin-bottom: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── Typography ── */
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    color: var(--text);
+  }
+
+  h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-tertiary);
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .prose {
+    max-width: 65ch;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.9375rem;
+  }
+
+  code, .mono {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+    font-size: 0.875em;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 2px solid var(--border-strong);
+    margin-top: 24px;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .topbar-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ── Theme toggle ── */
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--text-secondary);
+    color: var(--text);
+  }
+
+  /* ── Header ── */
+  .site-header {
+    padding: 64px 0 48px;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  .header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 32px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .header-meta-item {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-tertiary);
+  }
+
+  .header-meta-item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── Wallet ── */
+  .wallet-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+
+  .wallet-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+  }
+
+  .wallet-info .addr {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Buttons ── */
   button {
-    background: var(--accent);
-    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
     border: none;
     padding: 10px 20px;
-    font-family: inherit;
-    font-size: 0.9em;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: opacity 0.2s;
+    letter-spacing: 0.3px;
+    transition: background-color 0.15s, opacity 0.15s;
   }
-  button:hover { opacity: 0.85; }
-  button:disabled { opacity: 0.4; cursor: not-allowed; }
-  button.secondary { background: var(--accent2); }
-  button.sell-btn { background: var(--red); }
+
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button.primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  button.primary:hover { opacity: 0.85; }
+  button.primary:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  button.secondary:hover { background: var(--surface-hover); }
+
+  button.accent {
+    background: var(--accent);
+    color: #faf8f5;
+  }
+
+  button.accent:hover { background: var(--accent-hover); }
+
+  button.buy-btn {
+    background: var(--green);
+    color: #faf8f5;
+  }
+
+  button.buy-btn:hover { opacity: 0.85; }
+
+  button.sell-btn {
+    background: var(--red);
+    color: #faf8f5;
+  }
+
+  button.sell-btn:hover { opacity: 0.85; }
+
+  /* ── Inputs ── */
   input, select {
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
     padding: 10px 14px;
-    font-family: inherit;
-    font-size: 0.9em;
-    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
     width: 100%;
+    transition: border-color 0.15s;
   }
-  input:focus { outline: none; border-color: var(--accent); }
+
+  input:focus {
+    outline: none;
+    border-color: var(--text-secondary);
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    margin: 32px 0 0;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  .tab {
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-tertiary);
+    position: relative;
+    transition: color 0.15s;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab.active {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  /* ── Tab content ── */
+  .tab-content {
+    padding: 40px 0;
+  }
+
+  .hidden { display: none; }
+
+  /* ── Cards ── */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
   }
-  .grid { display: grid; gap: 12px; }
-  .grid-2 { grid-template-columns: 1fr 1fr; }
-  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
-  label { font-size: 0.8em; color: var(--muted); margin-bottom: 4px; display: block; }
-  .field { margin-bottom: 12px; }
-  .status { font-size: 0.85em; padding: 8px 12px; border-radius: 4px; margin: 10px 0; }
-  .status.info { background: #1a1a2e; color: #8888ff; }
-  .status.success { background: #0a2a0a; color: var(--green); }
-  .status.error { background: #2a0a0a; color: var(--red); }
+
+  /* ── Token list cards ── */
   .token-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .token-card:hover {
+    border-color: var(--text-secondary);
+    background: var(--surface-hover);
+  }
+
+  .token-card.selected {
+    border-color: var(--accent);
+    border-width: 2px;
+    padding: 19px 23px;
+  }
+
+  .token-card:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .token-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 12px;
-    cursor: pointer;
-    transition: border-color 0.2s;
   }
-  .token-card:hover { border-color: var(--accent); }
-  .token-card.selected { border-color: var(--accent); box-shadow: 0 0 12px rgba(230,0,122,0.2); }
-  .token-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .token-name { font-weight: bold; }
-  .token-symbol { color: var(--accent); }
-  .token-stats { display: flex; gap: 20px; font-size: 0.85em; color: var(--muted); }
-  .stat-value { color: var(--text); }
-  .badge { font-size: 0.75em; padding: 2px 8px; border-radius: 10px; }
-  .badge.active { background: #0a2a0a; color: var(--green); }
-  .badge.graduated { background: #2a1a0a; color: #ffa000; }
-  canvas { width: 100%; height: 200px; border-radius: 4px; background: var(--bg); }
-  .actions { display: flex; gap: 10px; margin-top: 12px; }
+
+  .token-name {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .token-symbol {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  .token-stats {
+    display: flex;
+    gap: 24px;
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    flex-wrap: wrap;
+  }
+
+  .stat-value {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .badge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge.active {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  .badge.graduated {
+    background: var(--gold-bg);
+    color: var(--gold);
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .progress-label {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-top: 8px;
+  }
+
+  /* ── Status messages ── */
+  .status {
+    font-size: 0.8125rem;
+    padding: 10px 16px;
+    margin: 16px 0;
+    border-left: 3px solid;
+  }
+
+  .status.info {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border-color: var(--info-text);
+  }
+
+  .status.success {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .status.error {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  #statusMsg { min-height: 0; }
+
+  /* ── Forms ── */
+  .field { margin-bottom: 16px; }
+
+  .field label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .field .helper {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* ── Trade panel ── */
+  .trade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .trade-side {
+    padding: 24px;
+  }
+
+  .trade-side:first-child {
+    border-right: 1px solid var(--border);
+  }
+
+  .trade-side h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .trade-side.buy-side h3 { color: var(--green); }
+  .trade-side.sell-side h3 { color: var(--red); }
+
+  .estimate {
+    font-size: 0.8125rem;
+    color: var(--accent);
+    padding: 8px 0;
+    min-height: 1.7em;
+    font-weight: 500;
+  }
+
+  /* ── Chart ── */
+  canvas {
+    width: 100%;
+    height: 200px;
+    background: var(--chart-bg);
+  }
+
+  /* ── How it works ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 32px 0;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step {
+    padding: 24px;
+    border-left: 1px solid var(--border);
+  }
+
+  .step:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .step-num {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .step-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .step-desc {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+  }
+
+  /* ── Empty state ── */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-tertiary);
+    font-size: 0.9375rem;
+  }
+
+  /* ── Actions ── */
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
   .actions button { flex: 1; }
-  .tabs { display: flex; gap: 0; margin-bottom: 20px; }
-  .tab {
-    padding: 10px 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--muted);
-    font-size: 0.9em;
+
+  /* ── Footer ── */
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 40px 0 32px;
+    border-top: 2px solid var(--border-strong);
+    margin-top: 64px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-tertiary);
   }
-  .tab:first-child { border-radius: 4px 0 0 4px; }
-  .tab:last-child { border-radius: 0 4px 4px 0; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .hidden { display: none; }
-  .wallet-info { font-size: 0.85em; color: var(--muted); }
-  .wallet-info span { color: var(--accent); }
-  #statusMsg { min-height: 20px; }
-  .footer { text-align: center; padding: 40px 0 20px; color: var(--muted); font-size: 0.8em; }
-  .empty-state { text-align: center; padding: 40px; color: var(--muted); }
-  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 8px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.3s; }
-  .estimate { font-size: 0.85em; color: var(--accent); padding: 4px 0; min-height: 1.5em; }
+
+  .site-footer span:nth-child(2) { text-align: center; }
+  .site-footer span:nth-child(3) { text-align: right; }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+
+    h1 { font-size: 2rem; letter-spacing: -0.5px; }
+
+    .header-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .step {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .step:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .trade-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .trade-side:first-child {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .token-stats {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wallet-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .topbar {
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .topbar-right {
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .tabs {
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 12px 16px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .site-footer {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .site-footer span:nth-child(2),
+    .site-footer span:nth-child(3) { text-align: left; }
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ── Focus visible ── */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* ── Curve explainer ── */
+  .curve-explainer {
+    background: var(--accent-subtle);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+
+  .curve-explainer p {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 65ch;
+  }
+
+  .curve-visual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .curve-visual svg {
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
 <div class="container">
-  <header>
-    <h1><span>fair</span>launch <span>_</span> protocol</h1>
-    <div>
-      <div class="wallet-info" id="walletInfo">not connected</div>
-      <button id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-label" style="color:var(--text);font-weight:600">Fair Launch Protocol</span>
+      <span class="topbar-label">Polkadot Hub EVM</span>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggle" onclick="cycleTheme()" aria-label="Toggle theme">
+        <span id="themeIcon">&#9678;</span>
+        <span id="themeLabel">Auto</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <h1>Bonding Curve<br>Token Launcher</h1>
+    <div class="header-grid">
+      <p class="prose">Fair, permissionless token launches with bonding curve pricing. No presale, no team allocation &mdash; everyone buys on the same curve. When enough liquidity accumulates, the token graduates to a proper AMM pool.</p>
+      <div class="header-meta">
+        <span class="header-meta-item">Network: <strong>Passet Hub Testnet</strong></span>
+        <span class="header-meta-item">Chain ID: <strong class="mono">420420421</strong></span>
+        <span class="header-meta-item">Status: <strong id="walletInfo">Not connected</strong></span>
+      </div>
     </div>
   </header>
 
+  <!-- How it works -->
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">Step 01</div>
+      <div class="step-title">Connect wallet</div>
+      <div class="step-desc">Link your MetaMask to Passet Hub Testnet to start trading.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">Step 02</div>
+      <div class="step-title">Create or select a token</div>
+      <div class="step-desc">Launch a new token with custom curve parameters, or pick an existing one.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">Step 03</div>
+      <div class="step-title">Buy and sell on the curve</div>
+      <div class="step-desc">Price rises with supply. Early buyers get lower prices. Sell anytime.</div>
+    </div>
+  </div>
+
+  <!-- Wallet bar -->
+  <div class="wallet-bar">
+    <div class="wallet-info">
+      <span id="walletStatus">Connect your wallet to get started</span>
+    </div>
+    <button class="primary" id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+  </div>
+
+  <!-- Status -->
   <div id="statusMsg"></div>
 
-  <div class="tabs">
-    <div class="tab active" onclick="showTab('launches')">Active Launches</div>
-    <div class="tab" onclick="showTab('create')">Create Token</div>
-    <div class="tab" onclick="showTab('trade')">Trade</div>
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" id="tab-btn-launches" aria-selected="true" aria-controls="tab-launches" onclick="showTab('launches')">Active Launches</button>
+    <button class="tab" role="tab" id="tab-btn-create" aria-selected="false" aria-controls="tab-create" onclick="showTab('create')">Create Token</button>
+    <button class="tab" role="tab" id="tab-btn-trade" aria-selected="false" aria-controls="tab-trade" onclick="showTab('trade')">Trade</button>
   </div>
 
   <!-- LAUNCHES TAB -->
-  <div id="tab-launches">
+  <div id="tab-launches" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-launches">
     <h2>Token Launches</h2>
     <div id="tokenList">
-      <div class="empty-state">Connect wallet and load tokens...</div>
+      <div class="empty-state">Connect wallet and load tokens to see active launches.</div>
     </div>
-    <button onclick="loadTokens()" class="secondary" style="margin-top:12px">Refresh</button>
+    <button onclick="loadTokens()" class="secondary" style="margin-top:16px">Refresh</button>
   </div>
 
   <!-- CREATE TAB -->
-  <div id="tab-create" class="hidden">
+  <div id="tab-create" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-btn-create">
     <h2>Launch a New Token</h2>
+    <div class="curve-explainer">
+      <p>A bonding curve sets the token price as a function of supply. The formula is: <strong class="mono">price = basePrice + slope &times; supply</strong>. As more tokens are minted, the price increases linearly. The graduation threshold is the total PAS liquidity at which the token migrates to an AMM pool.</p>
+      <div class="curve-visual">
+        <svg width="48" height="24" viewBox="0 0 48 24" fill="none">
+          <path d="M2 22 Q 12 20, 24 14 T 46 2" stroke="var(--accent)" stroke-width="2" fill="none"/>
+        </svg>
+        <span>Price increases with supply</span>
+      </div>
+    </div>
     <div class="card">
       <div class="grid grid-2">
         <div class="field">
-          <label>Token Name</label>
+          <label for="tokenName">Token Name</label>
           <input id="tokenName" placeholder="e.g. Moon Coin" />
+          <div class="helper">The full name of your token</div>
         </div>
         <div class="field">
-          <label>Token Symbol</label>
+          <label for="tokenSymbol">Token Symbol</label>
           <input id="tokenSymbol" placeholder="e.g. MOON" />
+          <div class="helper">Short ticker symbol (3-5 chars)</div>
         </div>
       </div>
       <div class="grid grid-3">
         <div class="field">
-          <label>Base Price (PAS)</label>
+          <label for="basePrice">Base Price (PAS)</label>
           <input id="basePrice" type="number" value="0.0001" step="0.0001" />
+          <div class="helper">Starting price at zero supply</div>
         </div>
         <div class="field">
-          <label>Slope (PAS)</label>
+          <label for="slopeInput">Slope (PAS)</label>
           <input id="slopeInput" type="number" value="0.0000001" step="0.0000001" />
+          <div class="helper">Price increase per token</div>
         </div>
         <div class="field">
-          <label>Graduation (PAS)</label>
+          <label for="graduation">Graduation (PAS)</label>
           <input id="graduation" type="number" value="100" step="1" />
+          <div class="helper">Liquidity needed to graduate</div>
         </div>
       </div>
-      <button onclick="createToken()" style="margin-top:12px;width:100%">Launch Token</button>
+      <button class="primary" onclick="createToken()" style="margin-top:16px;width:100%">Launch Token</button>
     </div>
   </div>
 
   <!-- TRADE TAB -->
-  <div id="tab-trade" class="hidden">
+  <div id="tab-trade" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-btn-trade">
     <h2>Trade</h2>
     <div id="tradeSection">
       <div class="card" id="selectedTokenInfo">
-        <div class="empty-state">Select a token from Active Launches first</div>
+        <div class="empty-state">Select a token from Active Launches to begin trading.</div>
       </div>
       <div id="tradeControls" class="hidden">
-        <div class="card">
-          <div style="margin-bottom:12px">
-            <canvas id="priceChart"></canvas>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div style="padding:24px 24px 0;">
+            <canvas id="priceChart" aria-label="Token price curve chart showing price vs supply" role="img"></canvas>
           </div>
-          <div class="grid grid-2">
-            <div>
-              <h2 style="color:var(--green)">Buy</h2>
+          <div class="trade-grid">
+            <div class="trade-side buy-side">
+              <h3>Buy</h3>
               <div class="field">
-                <label>Amount (PAS)</label>
+                <label for="buyAmount">Amount (PAS)</label>
                 <input id="buyAmount" type="number" placeholder="0.1" step="0.01" />
+                <div class="helper">PAS to spend on tokens</div>
               </div>
               <div id="buyEstimate" class="estimate"></div>
-              <button onclick="buyTokens()">Buy Tokens</button>
+              <button class="buy-btn" onclick="buyTokens()" style="width:100%">Buy Tokens</button>
             </div>
-            <div>
-              <h2 style="color:var(--red)">Sell</h2>
+            <div class="trade-side sell-side">
+              <h3>Sell</h3>
               <div class="field">
-                <label>Amount (tokens)</label>
+                <label for="sellAmount">Amount (tokens)</label>
                 <input id="sellAmount" type="number" placeholder="1000" step="100" />
+                <div class="helper">Number of tokens to sell</div>
               </div>
               <div id="sellEstimate" class="estimate"></div>
-              <button class="sell-btn" onclick="sellTokens()">Sell Tokens</button>
+              <button class="sell-btn" onclick="sellTokens()" style="width:100%">Sell Tokens</button>
             </div>
           </div>
         </div>
@@ -217,13 +947,63 @@
     </div>
   </div>
 
-  <div class="footer">
-    Fair Launch Protocol — Built on Polkadot Hub EVM<br>
-    No presale. No team allocation. Everyone buys on the same curve.
-  </div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span>Fair Launch Protocol</span>
+    <span>Built on Polkadot Hub EVM</span>
+    <span>No presale. Same curve.</span>
+  </footer>
+
 </div>
 
 <script>
+/* ── Theme toggle ── */
+function getStoredTheme() { return localStorage.getItem('theme'); }
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+
+  if (theme === 'light') {
+    root.setAttribute('data-theme', 'light');
+    icon.textContent = '\u2600'; // sun
+    label.textContent = 'Light';
+  } else if (theme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    icon.textContent = '\u263E'; // moon
+    label.textContent = 'Dark';
+  } else {
+    root.removeAttribute('data-theme');
+    icon.textContent = '\u25D1'; // half circle
+    label.textContent = 'Auto';
+  }
+}
+
+function cycleTheme() {
+  const current = getStoredTheme();
+  let next;
+  if (!current || current === 'auto') next = 'light';
+  else if (current === 'light') next = 'dark';
+  else next = 'auto';
+
+  if (next === 'auto') localStorage.removeItem('theme');
+  else localStorage.setItem('theme', next);
+  applyTheme(next);
+}
+
+// Apply stored theme on load
+applyTheme(getStoredTheme() || 'auto');
+
+/* ── Resolve current effective theme for chart colors ── */
+function getEffectiveTheme() {
+  const stored = getStoredTheme();
+  if (stored === 'dark') return 'dark';
+  if (stored === 'light') return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/* ── Contract ABIs & state ── */
 const FACTORY_ABI = [
   "function createToken(string,string,uint256,uint256,uint256) returns (address)",
   "function totalTokens() view returns (uint256)",
@@ -266,7 +1046,10 @@ function showStatus(msg, type = 'info') {
 
 function showTab(name) {
   document.querySelectorAll('.tabs .tab').forEach((t, i) => {
-    t.classList.toggle('active', ['launches','create','trade'][i] === name);
+    const tabName = ['launches','create','trade'][i];
+    const isActive = tabName === name;
+    t.classList.toggle('active', isActive);
+    t.setAttribute('aria-selected', isActive ? 'true' : 'false');
   });
   ['launches','create','trade'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
@@ -282,14 +1065,16 @@ async function connectWallet() {
     const addr = await signer.getAddress();
     const bal = await provider.getBalance(addr);
     document.getElementById('walletInfo').innerHTML =
-      `<span>${addr.slice(0,6)}...${addr.slice(-4)}</span> | ${parseFloat(ethers.formatEther(bal)).toFixed(4)} PAS`;
+      `<strong class="mono">${addr.slice(0,6)}...${addr.slice(-4)}</strong>`;
+    document.getElementById('walletStatus').innerHTML =
+      `<span class="addr mono">${addr.slice(0,6)}...${addr.slice(-4)}</span> &middot; ${parseFloat(ethers.formatEther(bal)).toFixed(4)} PAS`;
     document.getElementById('connectBtn').textContent = 'Connected';
     document.getElementById('connectBtn').disabled = true;
 
     // Check network
     const net = await provider.getNetwork();
     if (Number(net.chainId) !== 420420421) {
-      showStatus('Wrong network! Please switch to Passet Hub Testnet (Chain ID: 420420421)', 'error');
+      showStatus('Wrong network — please switch to Passet Hub Testnet (Chain ID: 420420421)', 'error');
       try {
         await window.ethereum.request({
           method: 'wallet_addEthereumChain',
@@ -352,19 +1137,19 @@ function renderTokens() {
     return;
   }
   el.innerHTML = tokens.map((t, i) => `
-    <div class="token-card ${selectedToken === i ? 'selected' : ''}" onclick="selectToken(${i})">
+    <div class="token-card ${selectedToken === i ? 'selected' : ''}" onclick="selectToken(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectToken(${i})}" tabindex="0" role="button" aria-label="Select ${t.name}">
       <div class="token-header">
         <div><span class="token-name">${t.name}</span> <span class="token-symbol">$${t.symbol}</span></div>
         <span class="badge ${t.graduated ? 'graduated' : 'active'}">${t.graduated ? 'GRADUATED' : 'ACTIVE'}</span>
       </div>
       <div class="token-stats">
-        <div>Price: <span class="stat-value">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
+        <div>Price: <span class="stat-value mono">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
         <div>Supply: <span class="stat-value">${parseFloat(ethers.formatEther(t.supply)).toFixed(2)}</span></div>
         <div>Liquidity: <span class="stat-value">${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} PAS</span></div>
         <div>Your balance: <span class="stat-value">${parseFloat(ethers.formatEther(t.balance)).toFixed(2)}</span></div>
       </div>
       ${!t.graduated ? `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Number(t.contractBal) * 100 / Number(t.threshold))}%"></div></div>
-      <div style="font-size:0.75em;color:var(--muted);margin-top:4px">Graduation: ${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} / ${parseFloat(ethers.formatEther(t.threshold)).toFixed(2)} PAS</div>` : ''}
+      <div class="progress-label">Graduation: ${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} / ${parseFloat(ethers.formatEther(t.threshold)).toFixed(2)} PAS</div>` : ''}
     </div>
   `).join('');
 }
@@ -384,12 +1169,12 @@ function renderTradePanel() {
       <div><span class="token-name">${t.name}</span> <span class="token-symbol">$${t.symbol}</span></div>
       <span class="badge ${t.graduated ? 'graduated' : 'active'}">${t.graduated ? 'GRADUATED' : 'ACTIVE'}</span>
     </div>
-    <div class="token-stats" style="margin-top:8px">
-      <div>Price: <span class="stat-value">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
+    <div class="token-stats" style="margin-top:12px">
+      <div>Price: <span class="stat-value mono">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
       <div>Supply: <span class="stat-value">${parseFloat(ethers.formatEther(t.supply)).toFixed(2)}</span></div>
       <div>Liquidity: <span class="stat-value">${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} PAS</span></div>
       <div>Your tokens: <span class="stat-value">${parseFloat(ethers.formatEther(t.balance)).toFixed(2)}</span></div>
-      <div>Creator: <span class="stat-value">${t.creator.slice(0,8)}...</span></div>
+      <div>Creator: <span class="stat-value mono">${t.creator.slice(0,8)}...</span></div>
     </div>
   `;
   document.getElementById('tradeControls').classList.remove('hidden');
@@ -403,7 +1188,16 @@ async function drawPriceChart(token) {
   const ctx = canvas.getContext('2d');
   const w = canvas.width, h = canvas.height;
 
-  ctx.fillStyle = '#0a0a0f';
+  // Theme-aware colors
+  const style = getComputedStyle(document.documentElement);
+  const chartBg = style.getPropertyValue('--chart-bg').trim();
+  const chartGrid = style.getPropertyValue('--chart-grid').trim();
+  const chartLabel = style.getPropertyValue('--chart-label').trim();
+  const chartFill = style.getPropertyValue('--chart-fill').trim();
+  const chartDot = style.getPropertyValue('--chart-dot').trim();
+  const chartText = style.getPropertyValue('--chart-text').trim();
+
+  ctx.fillStyle = chartBg;
   ctx.fillRect(0, 0, w, h);
 
   // Load curve params from contract
@@ -430,7 +1224,7 @@ async function drawPriceChart(token) {
   const maxP = Math.max(...prices.map(pt => pt.p)) * 1.2;
 
   // Grid lines
-  ctx.strokeStyle = '#1e1e2e';
+  ctx.strokeStyle = chartGrid;
   ctx.lineWidth = 1;
   for (let i = 0; i <= 5; i++) {
     const y = pad + ((h - 2 * pad) * i) / 5;
@@ -438,7 +1232,7 @@ async function drawPriceChart(token) {
   }
 
   // Price curve
-  ctx.strokeStyle = '#e6007a';
+  ctx.strokeStyle = chartDot;
   ctx.lineWidth = 3;
   ctx.beginPath();
   prices.forEach((pt, i) => {
@@ -450,7 +1244,7 @@ async function drawPriceChart(token) {
 
   // Fill area under curve up to current supply
   if (currentSupply > 0) {
-    ctx.fillStyle = 'rgba(230,0,122,0.1)';
+    ctx.fillStyle = chartFill;
     ctx.beginPath();
     ctx.moveTo(pad, h - pad);
     for (let i = 0; i <= 50; i++) {
@@ -467,18 +1261,18 @@ async function drawPriceChart(token) {
 
     // Current position dot
     const cy = h - pad - ((h - 2 * pad) * currentPriceNum) / maxP;
-    ctx.fillStyle = '#e6007a';
+    ctx.fillStyle = chartDot;
     ctx.beginPath();
     ctx.arc(endX, cy, 8, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = '20px monospace';
+    ctx.fillStyle = chartText;
+    ctx.font = "500 20px 'Inter', sans-serif";
     ctx.fillText(`${currentPriceNum.toFixed(6)} PAS`, endX + 14, cy - 10);
   }
 
   // Axis labels
-  ctx.fillStyle = '#6b6b80';
-  ctx.font = '18px monospace';
+  ctx.fillStyle = chartLabel;
+  ctx.font = "500 16px 'Inter', sans-serif";
   ctx.fillText('Supply \u2192', w / 2, h - 10);
   ctx.save();
   ctx.translate(14, h / 2);
@@ -564,7 +1358,7 @@ document.getElementById('buyAmount').addEventListener('input', async function() 
     const b_coeff = bp + sl * supply;
     const disc = b_coeff * b_coeff + 4 * a_coeff * pasAmt;
     const estTokens = a_coeff > 0 ? (-b_coeff + Math.sqrt(disc)) / (2 * a_coeff) : pasAmt / bp;
-    el.textContent = `≈ ${estTokens.toFixed(2)} tokens`;
+    el.textContent = `\u2248 ${estTokens.toFixed(2)} tokens`;
   } catch(e) { el.textContent = ''; }
 });
 
@@ -575,7 +1369,7 @@ document.getElementById('sellAmount').addEventListener('input', async function()
   try {
     const tokenWei = ethers.parseEther(this.value);
     const ret = await t.contract.getSellReturn(tokenWei);
-    el.textContent = `≈ ${parseFloat(ethers.formatEther(ret)).toFixed(6)} PAS`;
+    el.textContent = `\u2248 ${parseFloat(ethers.formatEther(ret)).toFixed(6)} PAS`;
   } catch(e) { el.textContent = 'Amount too large'; }
 });
 
