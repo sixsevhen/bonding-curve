@@ -11,94 +11,94 @@
 <style>
   /* ── Light theme (default) ── */
   :root {
-    --bg: #faf8f5;
-    --surface: #f0eeeb;
-    --surface-hover: #e8e5e1;
-    --border: #d6d2cc;
-    --border-strong: #2d2a26;
-    --text: #2d2a26;
-    --text-secondary: #5a564f;
-    --text-tertiary: #8c867c;
-    --accent: #c4005e;
-    --accent-subtle: rgba(196, 0, 94, 0.035);
-    --accent-hover: #a00050;
-    --green: #1a7535;
-    --green-bg: rgba(26, 117, 53, 0.055);
-    --red: #a12a1e;
-    --red-bg: rgba(161, 42, 30, 0.055);
-    --chart-bg: #f0eeeb;
-    --chart-grid: #d6d2cc;
-    --chart-label: #8c867c;
-    --chart-fill: rgba(196, 0, 94, 0.045);
-    --chart-dot: #c4005e;
-    --chart-text: #2d2a26;
-    --info-bg: rgba(45, 42, 38, 0.025);
-    --info-text: #3a6590;
-    --gold: #7a5a14;
-    --gold-bg: rgba(122, 90, 20, 0.06);
-    --focus-ring: rgba(196, 0, 94, 0.4);
+    --bg:             #faf9f7;
+    --surface:        #edeae6;
+    --surface-hover:  #e4e1dc;
+    --border:         #d4d0ca;
+    --border-strong:  #2b2825;
+    --text:           #2b2825;
+    --text-secondary: #57534d;
+    --text-tertiary:  #76716a;
+    --accent:         #c4005e;
+    --accent-subtle:  rgba(196, 0, 94, 0.04);
+    --accent-hover:   #a30050;
+    --green:          #1a7535;
+    --green-bg:       rgba(26, 117, 53, 0.06);
+    --red:            #a12a1e;
+    --red-bg:         rgba(161, 42, 30, 0.06);
+    --chart-bg:       #f3f1ee;
+    --chart-grid:     #d4d0ca;
+    --chart-label:    #76716a;
+    --chart-fill:     rgba(196, 0, 94, 0.05);
+    --chart-dot:      #c4005e;
+    --chart-text:     #2b2825;
+    --info-bg:        rgba(45, 42, 38, 0.03);
+    --info-text:      #3a6590;
+    --gold:           #7a5a14;
+    --gold-bg:        rgba(122, 90, 20, 0.06);
+    --focus-ring:     rgba(196, 0, 94, 0.45);
   }
 
   /* ── Auto dark (system preference, unless user forced light) ── */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #1a1917;
-      --surface: #242220;
-      --surface-hover: #2e2c29;
-      --border: #3b3836;
-      --border-strong: #dcd8d2;
-      --text: #dcd8d2;
-      --text-secondary: #9e988f;
-      --text-tertiary: #6b655d;
-      --accent: #ec3d8c;
-      --accent-subtle: rgba(236, 61, 140, 0.05);
-      --accent-hover: #ff55a2;
-      --green: #4cc266;
-      --green-bg: rgba(76, 194, 102, 0.065);
-      --red: #ec5c4e;
-      --red-bg: rgba(236, 92, 78, 0.065);
-      --chart-bg: #242220;
-      --chart-grid: #3b3836;
-      --chart-label: #6b655d;
-      --chart-fill: rgba(236, 61, 140, 0.055);
-      --chart-dot: #ec3d8c;
-      --chart-text: #dcd8d2;
-      --info-bg: rgba(220, 216, 210, 0.03);
-      --info-text: #76a8f8;
-      --gold: #cfa02e;
-      --gold-bg: rgba(207, 160, 46, 0.065);
-      --focus-ring: rgba(236, 61, 140, 0.4);
+      --bg:             #19181a;
+      --surface:        #28272a;
+      --surface-hover:  #333136;
+      --border:         #3e3c40;
+      --border-strong:  #d8d4ce;
+      --text:           #d8d4ce;
+      --text-secondary: #9e9a93;
+      --text-tertiary:  #7a756d;
+      --accent:         #ec3d8c;
+      --accent-subtle:  rgba(236, 61, 140, 0.06);
+      --accent-hover:   #ff55a2;
+      --green:          #4cc266;
+      --green-bg:       rgba(76, 194, 102, 0.07);
+      --red:            #ec5c4e;
+      --red-bg:         rgba(236, 92, 78, 0.07);
+      --chart-bg:       #201f22;
+      --chart-grid:     #3e3c40;
+      --chart-label:    #7a756d;
+      --chart-fill:     rgba(236, 61, 140, 0.06);
+      --chart-dot:      #ec3d8c;
+      --chart-text:     #d8d4ce;
+      --info-bg:        rgba(220, 216, 210, 0.035);
+      --info-text:      #76a8f8;
+      --gold:           #cfa02e;
+      --gold-bg:        rgba(207, 160, 46, 0.07);
+      --focus-ring:     rgba(236, 61, 140, 0.45);
     }
   }
 
   /* ── Forced dark ── */
   :root[data-theme="dark"] {
-    --bg: #1a1917;
-    --surface: #242220;
-    --surface-hover: #2e2c29;
-    --border: #3b3836;
-    --border-strong: #dcd8d2;
-    --text: #dcd8d2;
-    --text-secondary: #9e988f;
-    --text-tertiary: #6b655d;
-    --accent: #ec3d8c;
-    --accent-subtle: rgba(236, 61, 140, 0.05);
-    --accent-hover: #ff55a2;
-    --green: #4cc266;
-    --green-bg: rgba(76, 194, 102, 0.065);
-    --red: #ec5c4e;
-    --red-bg: rgba(236, 92, 78, 0.065);
-    --chart-bg: #242220;
-    --chart-grid: #3b3836;
-    --chart-label: #6b655d;
-    --chart-fill: rgba(236, 61, 140, 0.055);
-    --chart-dot: #ec3d8c;
-    --chart-text: #dcd8d2;
-    --info-bg: rgba(220, 216, 210, 0.03);
-    --info-text: #76a8f8;
-    --gold: #cfa02e;
-    --gold-bg: rgba(207, 160, 46, 0.065);
-    --focus-ring: rgba(236, 61, 140, 0.4);
+    --bg:             #19181a;
+    --surface:        #28272a;
+    --surface-hover:  #333136;
+    --border:         #3e3c40;
+    --border-strong:  #d8d4ce;
+    --text:           #d8d4ce;
+    --text-secondary: #9e9a93;
+    --text-tertiary:  #6a665f;
+    --accent:         #ec3d8c;
+    --accent-subtle:  rgba(236, 61, 140, 0.06);
+    --accent-hover:   #ff55a2;
+    --green:          #4cc266;
+    --green-bg:       rgba(76, 194, 102, 0.07);
+    --red:            #ec5c4e;
+    --red-bg:         rgba(236, 92, 78, 0.07);
+    --chart-bg:       #201f22;
+    --chart-grid:     #3e3c40;
+    --chart-label:    #6a665f;
+    --chart-fill:     rgba(236, 61, 140, 0.06);
+    --chart-dot:      #ec3d8c;
+    --chart-text:     #d8d4ce;
+    --info-bg:        rgba(220, 216, 210, 0.035);
+    --info-text:      #76a8f8;
+    --gold:           #cfa02e;
+    --gold-bg:        rgba(207, 160, 46, 0.07);
+    --focus-ring:     rgba(236, 61, 140, 0.45);
   }
 
   /* ── Reset ── */
@@ -117,17 +117,17 @@
   }
 
   .container {
-    max-width: 1080px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 0 40px;
   }
 
   /* ── Typography ── */
   h1 {
-    font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
     font-weight: 900;
-    line-height: 0.93;
-    letter-spacing: -2.5px;
+    line-height: 0.92;
+    letter-spacing: -3px;
     color: var(--text);
   }
 
@@ -161,10 +161,10 @@
 
   /* ── Top bar ── */
   .topbar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    padding: 14px 0;
+    padding: 16px 0;
     border-bottom: 2px solid var(--border-strong);
     margin-top: 24px;
     font-size: 0.6875rem;
@@ -181,13 +181,16 @@
     text-transform: none;
   }
 
-  .topbar-center { text-align: center; font-weight: 500; }
-
   .topbar-right {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
+    font-size: 0.6875rem;
+  }
+
+  .topbar-network {
+    color: var(--text-tertiary);
+    font-weight: 500;
   }
 
   /* ── Theme toggle ── */
@@ -215,22 +218,34 @@
 
   /* ── Header ── */
   .site-header {
-    padding: 72px 0 56px;
+    padding: 80px 0 64px;
     border-bottom: 2px solid var(--border-strong);
+  }
+
+  .header-subtitle {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 24px;
   }
 
   .header-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 48px;
-    margin-top: 40px;
+    grid-template-columns: 1fr 280px;
+    gap: 56px;
+    margin-top: 48px;
   }
 
   .header-meta {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 12px;
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
   }
 
   .header-meta-item {
@@ -263,9 +278,10 @@
   }
 
   .step:first-child { border-left: none; padding-left: 0; }
+  .step:last-child { padding-right: 0; }
 
   .step-num {
-    font-size: 2.25rem;
+    font-size: 2.5rem;
     font-weight: 900;
     letter-spacing: -2px;
     color: var(--border);
@@ -346,21 +362,21 @@
 
   button.accent {
     background: var(--accent);
-    color: #faf8f5;
+    color: #faf9f7;
   }
 
   button.accent:hover { background: var(--accent-hover); }
 
   button.buy-btn {
     background: var(--green);
-    color: #faf8f5;
+    color: #faf9f7;
   }
 
   button.buy-btn:hover { opacity: 0.85; }
 
   button.sell-btn {
     background: var(--red);
-    color: #faf8f5;
+    color: #faf9f7;
   }
 
   button.sell-btn:hover { opacity: 0.85; }
@@ -692,16 +708,22 @@
     h1 { font-size: 2.25rem; letter-spacing: -1px; }
 
     .topbar {
-      grid-template-columns: 1fr;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .topbar-center { text-align: left; }
-    .topbar-right { justify-content: flex-start; }
+    .topbar-network { display: none; }
 
     .header-grid {
       grid-template-columns: 1fr;
       gap: 24px;
+    }
+
+    .header-meta {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
     }
 
     .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -776,8 +798,8 @@
   <!-- Top bar -->
   <div class="topbar">
     <span class="topbar-brand">Fair Launch Protocol</span>
-    <span class="topbar-center">Polkadot Hub EVM</span>
     <div class="topbar-right">
+      <span class="topbar-network">Polkadot Hub EVM</span>
       <button class="theme-toggle" id="themeToggle" onclick="cycleTheme()" aria-label="Toggle theme">
         <span id="themeIcon">&#9678;</span>
         <span id="themeLabel">Auto</span>
@@ -787,6 +809,7 @@
 
   <!-- Header -->
   <header class="site-header">
+    <span class="header-subtitle">Permissionless Token Launches</span>
     <h1>Bonding Curve<br>Token Launcher</h1>
     <div class="header-grid">
       <p class="prose">Fair, permissionless token launches with bonding curve pricing. No presale, no team allocation &mdash; everyone buys on the same curve. When enough liquidity accumulates, the token graduates to a proper AMM pool.</p>
