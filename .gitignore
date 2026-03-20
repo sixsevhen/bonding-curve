@@ -7,3 +7,8 @@ coverage.json
 .env
 agent-runs.log
 runner.sh
+rework-agent.log
+rework-runner.sh
+*.log
+bulds.txt
+page-info.txt
