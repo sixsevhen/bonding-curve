@@ -5,10 +5,10 @@ typechain-types/
 coverage/
 coverage.json
 .env
-agent-runs.log
-runner.sh
-rework-agent.log
-rework-runner.sh
 *.log
+runner.sh
+rework-runner.sh
 bulds.txt
 page-info.txt
+CLAUDE.md
+watchdog.sh
