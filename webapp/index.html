@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>Fair Launch Protocol — Bonding Curve Token Launcher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +50,7 @@
       --border-strong:  #d8d4ce;
       --text:           #d8d4ce;
       --text-secondary: #9e9a93;
-      --text-tertiary:  #7a756d;
+      --text-tertiary:  #8f8a82;
       --accent:         #ec3d8c;
       --accent-subtle:  rgba(236, 61, 140, 0.06);
       --accent-hover:   #ff55a2;
@@ -59,7 +60,7 @@
       --red-bg:         rgba(236, 92, 78, 0.07);
       --chart-bg:       #201f22;
       --chart-grid:     #3e3c40;
-      --chart-label:    #7a756d;
+      --chart-label:    #8f8a82;
       --chart-fill:     rgba(236, 61, 140, 0.06);
       --chart-dot:      #ec3d8c;
       --chart-text:     #d8d4ce;
@@ -80,7 +81,7 @@
     --border-strong:  #d8d4ce;
     --text:           #d8d4ce;
     --text-secondary: #9e9a93;
-    --text-tertiary:  #6a665f;
+    --text-tertiary:  #8f8a82;
     --accent:         #ec3d8c;
     --accent-subtle:  rgba(236, 61, 140, 0.06);
     --accent-hover:   #ff55a2;
@@ -90,7 +91,7 @@
     --red-bg:         rgba(236, 92, 78, 0.07);
     --chart-bg:       #201f22;
     --chart-grid:     #3e3c40;
-    --chart-label:    #6a665f;
+    --chart-label:    #8f8a82;
     --chart-fill:     rgba(236, 61, 140, 0.06);
     --chart-dot:      #ec3d8c;
     --chart-text:     #d8d4ce;
@@ -678,6 +679,14 @@
 
   .actions button { flex: 1; }
 
+  /* ── Inline-style replacements ── */
+  .create-btn { margin-top: 16px; width: 100%; }
+  .refresh-btn { margin-top: 16px; }
+  .trade-card { padding: 0; overflow: hidden; }
+  .chart-wrap { padding: 24px 24px 0; }
+  .trade-stats { margin-top: 12px; }
+  .trade-action { width: 100%; }
+
   /* ── Footer ── */
   .site-footer {
     display: grid;
@@ -867,7 +876,7 @@
     <div id="tokenList">
       <div class="empty-state">Connect wallet and load tokens to see active launches.</div>
     </div>
-    <button onclick="loadTokens()" class="secondary" style="margin-top:16px">Refresh</button>
+    <button onclick="loadTokens()" class="secondary refresh-btn">Refresh</button>
   </div>
 
   <!-- CREATE TAB -->
@@ -912,7 +921,7 @@
           <div class="helper">Liquidity needed to graduate</div>
         </div>
       </div>
-      <button class="primary" onclick="createToken()" style="margin-top:16px;width:100%">Launch Token</button>
+      <button class="primary create-btn" onclick="createToken()">Launch Token</button>
     </div>
   </div>
 
@@ -924,8 +933,8 @@
         <div class="empty-state">Select a token from Active Launches to begin trading.</div>
       </div>
       <div id="tradeControls" class="hidden">
-        <div class="card" style="padding:0;overflow:hidden;">
-          <div style="padding:24px 24px 0;">
+        <div class="card trade-card">
+          <div class="chart-wrap">
             <canvas id="priceChart" aria-label="Token price curve chart showing price vs supply" role="img"></canvas>
           </div>
           <div class="trade-grid">
@@ -937,7 +946,7 @@
                 <div class="helper">PAS to spend on tokens</div>
               </div>
               <div id="buyEstimate" class="estimate"></div>
-              <button class="buy-btn" onclick="buyTokens()" style="width:100%">Buy Tokens</button>
+              <button class="buy-btn trade-action" onclick="buyTokens()">Buy Tokens</button>
             </div>
             <div class="trade-side sell-side">
               <h3>Sell</h3>
@@ -947,7 +956,7 @@
                 <div class="helper">Number of tokens to sell</div>
               </div>
               <div id="sellEstimate" class="estimate"></div>
-              <button class="sell-btn" onclick="sellTokens()" style="width:100%">Sell Tokens</button>
+              <button class="sell-btn trade-action" onclick="sellTokens()">Sell Tokens</button>
             </div>
           </div>
         </div>
@@ -1177,7 +1186,7 @@ function renderTradePanel() {
       <div><span class="token-name">${t.name}</span> <span class="token-symbol">$${t.symbol}</span></div>
       <span class="badge ${t.graduated ? 'graduated' : 'active'}">${t.graduated ? 'GRADUATED' : 'ACTIVE'}</span>
     </div>
-    <div class="token-stats" style="margin-top:12px">
+    <div class="token-stats trade-stats">
       <div>Price: <span class="stat-value mono">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
       <div>Supply: <span class="stat-value">${parseFloat(ethers.formatEther(t.supply)).toFixed(2)}</span></div>
       <div>Liquidity: <span class="stat-value">${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} PAS</span></div>
