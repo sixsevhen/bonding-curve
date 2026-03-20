@@ -37,7 +37,7 @@
     --info-text:      #3a6590;
     --gold:           #7a5a14;
     --gold-bg:        rgba(122, 90, 20, 0.06);
-    --focus-ring:     rgba(196, 0, 94, 0.45);
+    --focus-ring:     rgba(196, 0, 94, 0.7);
   }
 
   /* ── Auto dark (system preference, unless user forced light) ── */
@@ -68,7 +68,7 @@
       --info-text:      #76a8f8;
       --gold:           #cfa02e;
       --gold-bg:        rgba(207, 160, 46, 0.08);
-      --focus-ring:     rgba(232, 72, 137, 0.45);
+      --focus-ring:     rgba(232, 72, 137, 0.7);
     }
   }
 
@@ -99,7 +99,7 @@
     --info-text:      #76a8f8;
     --gold:           #cfa02e;
     --gold-bg:        rgba(207, 160, 46, 0.08);
-    --focus-ring:     rgba(232, 72, 137, 0.45);
+    --focus-ring:     rgba(232, 72, 137, 0.7);
   }
 
   /* ── Reset ── */
@@ -127,7 +127,7 @@
   h1 {
     font-size: clamp(2rem, 6vw, 3.75rem);
     font-weight: 900;
-    line-height: 0.96;
+    line-height: 1.05;
     letter-spacing: -2px;
     color: var(--text);
   }
@@ -234,10 +234,10 @@
 
   .header-overline {
     display: inline-block;
-    font-size: 0.625rem;
-    font-weight: 600;
+    font-size: 0.6875rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     color: var(--accent);
     margin-bottom: 16px;
   }
@@ -245,7 +245,7 @@
   .header-sub {
     display: grid;
     grid-template-columns: 1fr 200px;
-    gap: 40px;
+    gap: 48px;
     margin-top: 32px;
   }
 
@@ -259,7 +259,7 @@
   }
 
   .header-meta-item {
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--text-tertiary);
@@ -294,7 +294,7 @@
   .workflow-num {
     font-size: 1.5rem;
     font-weight: 900;
-    color: var(--border);
+    color: var(--text-tertiary);
     line-height: 1;
     margin-bottom: 8px;
   }
@@ -761,6 +761,15 @@
     .site-footer span:nth-child(3) { text-align: left; }
   }
 
+  /* ── Small phones ── */
+  @media (max-width: 400px) {
+    .container { padding: 0 12px; }
+    h1 { font-size: 1.625rem; }
+    .token-stats { gap: 8px; font-size: 0.6875rem; }
+    .badge { font-size: 0.5rem; padding: 2px 6px; }
+    .tab { padding: 10px 12px; font-size: 0.625rem; letter-spacing: 1px; }
+  }
+
   /* ── Reduced motion ── */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -848,7 +857,7 @@
   <div class="divider-light"></div>
 
   <!-- Status -->
-  <div id="statusMsg" aria-live="polite"></div>
+  <div id="statusMsg" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Tabs -->
   <div class="tabs" role="tablist">
