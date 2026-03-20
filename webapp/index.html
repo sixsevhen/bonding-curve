@@ -13,12 +13,12 @@
   /* ── Light theme (default) ── */
   :root {
     --bg:             #faf8f5;
-    --surface:        #f2f0ec;
-    --surface-hover:  #eae7e2;
-    --border:         #d6d2ca;
+    --surface:        #f2efeb;
+    --surface-hover:  #eae7e1;
+    --border:         #d4d0c8;
     --border-strong:  #2d2a26;
     --text:           #2d2a26;
-    --text-secondary: #55524c;
+    --text-secondary: #57534a;
     --text-tertiary:  #76716a;
     --accent:         #c4005e;
     --accent-subtle:  rgba(196, 0, 94, 0.04);
@@ -28,7 +28,7 @@
     --red:            #a12a1e;
     --red-bg:         rgba(161, 42, 30, 0.06);
     --chart-bg:       #f5f3ef;
-    --chart-grid:     #d6d2ca;
+    --chart-grid:     #d4d0c8;
     --chart-label:    #76716a;
     --chart-fill:     rgba(196, 0, 94, 0.06);
     --chart-dot:      #c4005e;
@@ -44,12 +44,12 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg:             #1a1a1a;
-      --surface:        #222221;
+      --surface:        #232322;
       --surface-hover:  #2c2c2a;
-      --border:         #3a3a37;
+      --border:         #3a3937;
       --border-strong:  #c8c4bc;
-      --text:           #d8d4cc;
-      --text-secondary: #a09b93;
+      --text:           #dbd7cf;
+      --text-secondary: #a8a49b;
       --text-tertiary:  #928d85;
       --accent:         #e84889;
       --accent-subtle:  rgba(232, 72, 137, 0.06);
@@ -59,11 +59,11 @@
       --red:            #e05a4e;
       --red-bg:         rgba(224, 90, 78, 0.07);
       --chart-bg:       #1e1e1d;
-      --chart-grid:     #3a3a37;
+      --chart-grid:     #3a3937;
       --chart-label:    #928d85;
       --chart-fill:     rgba(232, 72, 137, 0.07);
       --chart-dot:      #e84889;
-      --chart-text:     #d8d4cc;
+      --chart-text:     #dbd7cf;
       --info-bg:        rgba(200, 196, 190, 0.04);
       --info-text:      #76a8f8;
       --gold:           #cfa02e;
@@ -75,13 +75,13 @@
   /* ── Forced dark ── */
   :root[data-theme="dark"] {
     --bg:             #1a1a1a;
-    --surface:        #222221;
+    --surface:        #232322;
     --surface-hover:  #2c2c2a;
-    --border:         #3a3a37;
+    --border:         #3a3937;
     --border-strong:  #c8c4bc;
-    --text:           #d8d4cc;
-    --text-secondary: #a09b93;
-    --text-tertiary:  #928d85;
+    --text:           #dbd7cf;
+    --text-secondary: #a8a49b;
+    --text-tertiary:  #8a857d;
     --accent:         #e84889;
     --accent-subtle:  rgba(232, 72, 137, 0.06);
     --accent-hover:   #f25e9e;
@@ -90,11 +90,11 @@
     --red:            #e05a4e;
     --red-bg:         rgba(224, 90, 78, 0.07);
     --chart-bg:       #1e1e1d;
-    --chart-grid:     #3a3a37;
-    --chart-label:    #928d85;
+    --chart-grid:     #3a3937;
+    --chart-label:    #8a857d;
     --chart-fill:     rgba(232, 72, 137, 0.07);
     --chart-dot:      #e84889;
-    --chart-text:     #d8d4cc;
+    --chart-text:     #dbd7cf;
     --info-bg:        rgba(200, 196, 190, 0.04);
     --info-text:      #76a8f8;
     --gold:           #cfa02e;
@@ -125,10 +125,10 @@
 
   /* ── Typography ── */
   h1 {
-    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
     font-weight: 900;
-    line-height: 0.92;
-    letter-spacing: -3px;
+    line-height: 0.94;
+    letter-spacing: -2.5px;
     color: var(--text);
   }
 
@@ -188,7 +188,7 @@
     text-transform: none;
   }
 
-  .topbar-divider {
+  .topbar-sep {
     width: 1px;
     height: 14px;
     background: var(--border);
@@ -232,11 +232,11 @@
 
   /* ── Header ── */
   .site-header {
-    padding: 72px 0 56px;
+    padding: 64px 0 48px;
     border-bottom: 2px solid var(--border-strong);
   }
 
-  .header-subtitle {
+  .header-overline {
     display: block;
     font-size: 0.6875rem;
     font-weight: 600;
@@ -248,7 +248,7 @@
 
   .header-grid {
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 1fr 220px;
     gap: 48px;
     margin-top: 40px;
   }
@@ -295,7 +295,7 @@
   .step:last-child { padding-right: 0; }
 
   .step-num {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 900;
     letter-spacing: -1px;
     color: var(--border);
@@ -424,7 +424,7 @@
   }
 
   .tab {
-    padding: 16px 24px;
+    padding: 14px 24px;
     background: none;
     border: none;
     cursor: pointer;
@@ -684,15 +684,6 @@
     font-size: 0.9375rem;
   }
 
-  /* ── Actions ── */
-  .actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .actions button { flex: 1; }
-
   /* ── Inline-style replacements ── */
   .create-btn { margin-top: 16px; width: 100%; }
   .refresh-btn { margin-top: 16px; }
@@ -736,7 +727,7 @@
     }
 
     .topbar-network,
-    .topbar-divider { display: none; }
+    .topbar-sep { display: none; }
 
     .header-grid {
       grid-template-columns: 1fr;
@@ -790,7 +781,7 @@
 
     .site-footer {
       grid-template-columns: 1fr;
-      gap: 6px;
+      gap: 8px;
       text-align: left;
     }
 
@@ -823,7 +814,7 @@
   <div class="topbar">
     <div class="topbar-left">
       <span class="topbar-brand">Fair Launch Protocol</span>
-      <span class="topbar-divider"></span>
+      <span class="topbar-sep"></span>
       <span class="topbar-network">Polkadot Hub EVM</span>
     </div>
     <div class="topbar-right">
@@ -836,7 +827,7 @@
 
   <!-- Header -->
   <header class="site-header">
-    <span class="header-subtitle">Permissionless Token Launches</span>
+    <span class="header-overline">Permissionless Token Launches</span>
     <h1>Bonding Curve<br>Token Launcher</h1>
     <div class="header-grid">
       <p class="prose">Fair, permissionless token launches with bonding curve pricing. No presale, no team allocation &mdash; everyone buys on the same curve. When enough liquidity accumulates, the token graduates to a proper AMM pool.</p>
