@@ -12,14 +12,14 @@
 <style>
   /* ── Light theme (default) ── */
   :root {
-    --bg:             #faf9f7;
-    --surface:        #f0eee9;
-    --surface-hover:  #e8e5df;
-    --border:         #ddd8d0;
+    --bg:             #faf8f5;
+    --surface:        #f2f0ec;
+    --surface-hover:  #eae7e2;
+    --border:         #d6d2ca;
     --border-strong:  #2d2a26;
     --text:           #2d2a26;
-    --text-secondary: #5c5750;
-    --text-tertiary:  #7d776e;
+    --text-secondary: #55524c;
+    --text-tertiary:  #8a857d;
     --accent:         #c4005e;
     --accent-subtle:  rgba(196, 0, 94, 0.04);
     --accent-hover:   #a30050;
@@ -28,8 +28,8 @@
     --red:            #a12a1e;
     --red-bg:         rgba(161, 42, 30, 0.06);
     --chart-bg:       #f5f3ef;
-    --chart-grid:     #ddd8d0;
-    --chart-label:    #7d776e;
+    --chart-grid:     #d6d2ca;
+    --chart-label:    #8a857d;
     --chart-fill:     rgba(196, 0, 94, 0.06);
     --chart-dot:      #c4005e;
     --chart-text:     #2d2a26;
@@ -43,14 +43,14 @@
   /* ── Auto dark (system preference, unless user forced light) ── */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg:             #161615;
-      --surface:        #1e1e1d;
-      --surface-hover:  #282826;
-      --border:         #333330;
-      --border-strong:  #ccc8c0;
+      --bg:             #1a1a1a;
+      --surface:        #222221;
+      --surface-hover:  #2c2c2a;
+      --border:         #3a3a37;
+      --border-strong:  #c8c4bc;
       --text:           #d8d4cc;
       --text-secondary: #a09b93;
-      --text-tertiary:  #807b73;
+      --text-tertiary:  #7a756d;
       --accent:         #e84889;
       --accent-subtle:  rgba(232, 72, 137, 0.06);
       --accent-hover:   #f25e9e;
@@ -58,9 +58,9 @@
       --green-bg:       rgba(76, 194, 102, 0.07);
       --red:            #e05a4e;
       --red-bg:         rgba(224, 90, 78, 0.07);
-      --chart-bg:       #1a1a19;
-      --chart-grid:     #333330;
-      --chart-label:    #807b73;
+      --chart-bg:       #1e1e1d;
+      --chart-grid:     #3a3a37;
+      --chart-label:    #7a756d;
       --chart-fill:     rgba(232, 72, 137, 0.07);
       --chart-dot:      #e84889;
       --chart-text:     #d8d4cc;
@@ -74,14 +74,14 @@
 
   /* ── Forced dark ── */
   :root[data-theme="dark"] {
-    --bg:             #161615;
-    --surface:        #1e1e1d;
-    --surface-hover:  #282826;
-    --border:         #333330;
-    --border-strong:  #ccc8c0;
+    --bg:             #1a1a1a;
+    --surface:        #222221;
+    --surface-hover:  #2c2c2a;
+    --border:         #3a3a37;
+    --border-strong:  #c8c4bc;
     --text:           #d8d4cc;
     --text-secondary: #a09b93;
-    --text-tertiary:  #706b63;
+    --text-tertiary:  #7a756d;
     --accent:         #e84889;
     --accent-subtle:  rgba(232, 72, 137, 0.06);
     --accent-hover:   #f25e9e;
@@ -89,9 +89,9 @@
     --green-bg:       rgba(76, 194, 102, 0.07);
     --red:            #e05a4e;
     --red-bg:         rgba(224, 90, 78, 0.07);
-    --chart-bg:       #1a1a19;
-    --chart-grid:     #333330;
-    --chart-label:    #706b63;
+    --chart-bg:       #1e1e1d;
+    --chart-grid:     #3a3a37;
+    --chart-label:    #7a756d;
     --chart-fill:     rgba(232, 72, 137, 0.07);
     --chart-dot:      #e84889;
     --chart-text:     #d8d4cc;
@@ -100,7 +100,6 @@
     --gold:           #cfa02e;
     --gold-bg:        rgba(207, 160, 46, 0.07);
     --focus-ring:     rgba(232, 72, 137, 0.45);
-    --kbd-bg:         #282826;
   }
 
   /* ── Reset ── */
@@ -119,17 +118,17 @@
   }
 
   .container {
-    max-width: 1080px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 0 40px;
   }
 
   /* ── Typography ── */
   h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2.75rem, 6vw, 5rem);
     font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -2px;
+    line-height: 0.92;
+    letter-spacing: -3px;
     color: var(--text);
   }
 
@@ -233,7 +232,7 @@
 
   /* ── Header ── */
   .site-header {
-    padding: 64px 0 48px;
+    padding: 72px 0 56px;
     border-bottom: 2px solid var(--border-strong);
   }
 
@@ -289,14 +288,14 @@
 
   .step {
     padding: 0 24px;
-    border-left: 1px solid var(--border);
+    border-left: 2px solid var(--border);
   }
 
   .step:first-child { border-left: none; padding-left: 0; }
   .step:last-child { padding-right: 0; }
 
   .step-num {
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 900;
     letter-spacing: -1px;
     color: var(--border);
@@ -453,7 +452,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--accent);
+    background: var(--text);
   }
 
   /* ── Tab content ── */
@@ -635,7 +634,7 @@
 
   .estimate {
     font-size: 0.8125rem;
-    color: var(--accent);
+    color: var(--text-secondary);
     padding: 8px 0;
     min-height: 1.7em;
     font-weight: 500;
@@ -650,7 +649,7 @@
 
   /* ── Curve explainer ── */
   .curve-explainer {
-    border-left: 3px solid var(--text-tertiary);
+    border-left: 3px solid var(--border);
     padding: 24px;
     margin-bottom: 32px;
     background: var(--info-bg);
