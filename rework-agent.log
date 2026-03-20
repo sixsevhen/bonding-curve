@@ -19,3 +19,11 @@ Done. Here's what changed:
 **All JS preserved** — ABIs, contract addresses, wallet connection, buy/sell/estimate logic, chart drawing identical.
 Fri Mar 20 09:37:25 GMT 2026: Waiting 2min before restart...
 Fri Mar 20 09:39:25 GMT 2026: Starting rework agent
+Committed as `90caca9`. Changes:
+
+- **Typography**: Bolder h1 (up to 4.5rem), large muted step numerals ("01", "02", "03"), tighter label sizing
+- **Layout**: Wider container (1040px), more generous vertical padding throughout
+- **Colors**: Refined palette with slightly adjusted tints, improved `--text-tertiary` contrast (#7d776f for ~4.5:1 ratio)
+- **Details**: Curve explainer uses neutral border (less visual noise), proper `.topbar-brand` class, subtler accent usage
+- **Accessibility**: Contrast improved on helper text, all ARIA/focus-visible/reduced-motion preserved
+- **JS**: Byte-for-byte identical — all ABIs, wallet connect, contract logic unchanged
