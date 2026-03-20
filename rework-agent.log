@@ -27,3 +27,4 @@ Committed as `90caca9`. Changes:
 - **Details**: Curve explainer uses neutral border (less visual noise), proper `.topbar-brand` class, subtler accent usage
 - **Accessibility**: Contrast improved on helper text, all ARIA/focus-visible/reduced-motion preserved
 - **JS**: Byte-for-byte identical — all ABIs, wallet connect, contract logic unchanged
+Fri Mar 20 09:43:48 GMT 2026: Waiting 2min before restart...
