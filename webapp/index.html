@@ -116,6 +116,9 @@
   #statusMsg { min-height: 20px; }
   .footer { text-align: center; padding: 40px 0 20px; color: var(--muted); font-size: 0.8em; }
   .empty-state { text-align: center; padding: 40px; color: var(--muted); }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.3s; }
+  .estimate { font-size: 0.85em; color: var(--accent); padding: 4px 0; min-height: 1.5em; }
 </style>
 </head>
 <body>
@@ -196,7 +199,7 @@
                 <label>Amount (PAS)</label>
                 <input id="buyAmount" type="number" placeholder="0.1" step="0.01" />
               </div>
-              <div id="buyEstimate" style="font-size:0.85em;color:var(--muted);margin-bottom:8px"></div>
+              <div id="buyEstimate" class="estimate"></div>
               <button onclick="buyTokens()">Buy Tokens</button>
             </div>
             <div>
@@ -205,7 +208,7 @@
                 <label>Amount (tokens)</label>
                 <input id="sellAmount" type="number" placeholder="1000" step="100" />
               </div>
-              <div id="sellEstimate" style="font-size:0.85em;color:var(--muted);margin-bottom:8px"></div>
+              <div id="sellEstimate" class="estimate"></div>
               <button class="sell-btn" onclick="sellTokens()">Sell Tokens</button>
             </div>
           </div>
@@ -360,6 +363,8 @@ function renderTokens() {
         <div>Liquidity: <span class="stat-value">${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} PAS</span></div>
         <div>Your balance: <span class="stat-value">${parseFloat(ethers.formatEther(t.balance)).toFixed(2)}</span></div>
       </div>
+      ${!t.graduated ? `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Number(t.contractBal) * 100 / Number(t.threshold))}%"></div></div>
+      <div style="font-size:0.75em;color:var(--muted);margin-top:4px">Graduation: ${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} / ${parseFloat(ethers.formatEther(t.threshold)).toFixed(2)} PAS</div>` : ''}
     </div>
   `).join('');
 }
@@ -541,6 +546,38 @@ async function sellTokens() {
     setTimeout(() => renderTradePanel(), 1000);
   } catch(e) { showStatus('Sell failed: ' + e.message, 'error'); }
 }
+
+// Buy/sell estimate listeners
+document.getElementById('buyAmount').addEventListener('input', async function() {
+  const el = document.getElementById('buyEstimate');
+  if (selectedToken === null || !this.value || parseFloat(this.value) <= 0) { el.textContent = ''; return; }
+  const t = tokens[selectedToken];
+  try {
+    const pasWei = ethers.parseEther(this.value);
+    // Estimate tokens: binary search on-chain via getBuyCost
+    const bp = Number(ethers.formatEther(await t.contract.basePrice()));
+    const sl = Number(ethers.formatEther(await t.contract.slope()));
+    const supply = Number(ethers.formatEther(t.supply));
+    // Solve quadratic: sl/2 * a^2 + (bp + sl*supply) * a - pasAmount = 0
+    const pasAmt = parseFloat(this.value);
+    const a_coeff = sl / 2;
+    const b_coeff = bp + sl * supply;
+    const disc = b_coeff * b_coeff + 4 * a_coeff * pasAmt;
+    const estTokens = a_coeff > 0 ? (-b_coeff + Math.sqrt(disc)) / (2 * a_coeff) : pasAmt / bp;
+    el.textContent = `≈ ${estTokens.toFixed(2)} tokens`;
+  } catch(e) { el.textContent = ''; }
+});
+
+document.getElementById('sellAmount').addEventListener('input', async function() {
+  const el = document.getElementById('sellEstimate');
+  if (selectedToken === null || !this.value || parseFloat(this.value) <= 0) { el.textContent = ''; return; }
+  const t = tokens[selectedToken];
+  try {
+    const tokenWei = ethers.parseEther(this.value);
+    const ret = await t.contract.getSellReturn(tokenWei);
+    el.textContent = `≈ ${parseFloat(ethers.formatEther(ret)).toFixed(6)} PAS`;
+  } catch(e) { el.textContent = 'Amount too large'; }
+});
 
 // Auto-connect if already authorized
 if (window.ethereum) {
