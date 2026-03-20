@@ -11,93 +11,93 @@
 <style>
   /* ── Light theme (default) ── */
   :root {
-    --bg: #faf9f7;
-    --surface: #f2f0ed;
-    --surface-hover: #eae7e3;
-    --border: #ddd9d3;
-    --border-strong: #2b2826;
-    --text: #2b2826;
-    --text-secondary: #5c5650;
-    --text-tertiary: #90897f;
+    --bg: #faf8f5;
+    --surface: #f0eeeb;
+    --surface-hover: #e8e5e1;
+    --border: #d6d2cc;
+    --border-strong: #2d2a26;
+    --text: #2d2a26;
+    --text-secondary: #5a564f;
+    --text-tertiary: #8c867c;
     --accent: #c4005e;
-    --accent-subtle: rgba(196, 0, 94, 0.04);
-    --accent-hover: #9e004c;
-    --green: #217a3e;
-    --green-bg: rgba(33, 122, 62, 0.06);
-    --red: #a82a1c;
-    --red-bg: rgba(168, 42, 28, 0.06);
-    --chart-bg: #f2f0ed;
-    --chart-grid: #ddd9d3;
-    --chart-label: #90897f;
-    --chart-fill: rgba(196, 0, 94, 0.05);
+    --accent-subtle: rgba(196, 0, 94, 0.035);
+    --accent-hover: #a00050;
+    --green: #1a7535;
+    --green-bg: rgba(26, 117, 53, 0.055);
+    --red: #a12a1e;
+    --red-bg: rgba(161, 42, 30, 0.055);
+    --chart-bg: #f0eeeb;
+    --chart-grid: #d6d2cc;
+    --chart-label: #8c867c;
+    --chart-fill: rgba(196, 0, 94, 0.045);
     --chart-dot: #c4005e;
-    --chart-text: #2b2826;
-    --info-bg: rgba(43, 40, 38, 0.025);
-    --info-text: #3b6895;
+    --chart-text: #2d2a26;
+    --info-bg: rgba(45, 42, 38, 0.025);
+    --info-text: #3a6590;
     --gold: #7a5a14;
     --gold-bg: rgba(122, 90, 20, 0.06);
     --focus-ring: rgba(196, 0, 94, 0.4);
   }
 
-  /* ── Auto dark (follows system preference) ── */
+  /* ── Auto dark (system preference, unless user forced light) ── */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #191817;
-      --surface: #232120;
-      --surface-hover: #2d2b29;
-      --border: #3a3735;
+      --bg: #1a1917;
+      --surface: #242220;
+      --surface-hover: #2e2c29;
+      --border: #3b3836;
       --border-strong: #dcd8d2;
       --text: #dcd8d2;
       --text-secondary: #9e988f;
-      --text-tertiary: #6a645c;
+      --text-tertiary: #6b655d;
       --accent: #ec3d8c;
-      --accent-subtle: rgba(236, 61, 140, 0.06);
+      --accent-subtle: rgba(236, 61, 140, 0.05);
       --accent-hover: #ff55a2;
-      --green: #50c46a;
-      --green-bg: rgba(80, 196, 106, 0.07);
+      --green: #4cc266;
+      --green-bg: rgba(76, 194, 102, 0.065);
       --red: #ec5c4e;
-      --red-bg: rgba(236, 92, 78, 0.07);
-      --chart-bg: #232120;
-      --chart-grid: #3a3735;
-      --chart-label: #6a645c;
-      --chart-fill: rgba(236, 61, 140, 0.06);
+      --red-bg: rgba(236, 92, 78, 0.065);
+      --chart-bg: #242220;
+      --chart-grid: #3b3836;
+      --chart-label: #6b655d;
+      --chart-fill: rgba(236, 61, 140, 0.055);
       --chart-dot: #ec3d8c;
       --chart-text: #dcd8d2;
-      --info-bg: rgba(220, 216, 210, 0.035);
+      --info-bg: rgba(220, 216, 210, 0.03);
       --info-text: #76a8f8;
       --gold: #cfa02e;
-      --gold-bg: rgba(207, 160, 46, 0.07);
+      --gold-bg: rgba(207, 160, 46, 0.065);
       --focus-ring: rgba(236, 61, 140, 0.4);
     }
   }
 
   /* ── Forced dark ── */
   :root[data-theme="dark"] {
-    --bg: #191817;
-    --surface: #232120;
-    --surface-hover: #2d2b29;
-    --border: #3a3735;
+    --bg: #1a1917;
+    --surface: #242220;
+    --surface-hover: #2e2c29;
+    --border: #3b3836;
     --border-strong: #dcd8d2;
     --text: #dcd8d2;
     --text-secondary: #9e988f;
-    --text-tertiary: #6a645c;
+    --text-tertiary: #6b655d;
     --accent: #ec3d8c;
-    --accent-subtle: rgba(236, 61, 140, 0.06);
+    --accent-subtle: rgba(236, 61, 140, 0.05);
     --accent-hover: #ff55a2;
-    --green: #50c46a;
-    --green-bg: rgba(80, 196, 106, 0.07);
+    --green: #4cc266;
+    --green-bg: rgba(76, 194, 102, 0.065);
     --red: #ec5c4e;
-    --red-bg: rgba(236, 92, 78, 0.07);
-    --chart-bg: #232120;
-    --chart-grid: #3a3735;
-    --chart-label: #6a645c;
-    --chart-fill: rgba(236, 61, 140, 0.06);
+    --red-bg: rgba(236, 92, 78, 0.065);
+    --chart-bg: #242220;
+    --chart-grid: #3b3836;
+    --chart-label: #6b655d;
+    --chart-fill: rgba(236, 61, 140, 0.055);
     --chart-dot: #ec3d8c;
     --chart-text: #dcd8d2;
-    --info-bg: rgba(220, 216, 210, 0.035);
+    --info-bg: rgba(220, 216, 210, 0.03);
     --info-text: #76a8f8;
     --gold: #cfa02e;
-    --gold-bg: rgba(207, 160, 46, 0.07);
+    --gold-bg: rgba(207, 160, 46, 0.065);
     --focus-ring: rgba(236, 61, 140, 0.4);
   }
 
@@ -124,10 +124,10 @@
 
   /* ── Typography ── */
   h1 {
-    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-size: clamp(2.75rem, 5.5vw, 4.5rem);
     font-weight: 900;
-    line-height: 0.92;
-    letter-spacing: -3px;
+    line-height: 0.93;
+    letter-spacing: -2.5px;
     color: var(--text);
   }
 
@@ -181,10 +181,7 @@
     text-transform: none;
   }
 
-  .topbar-center {
-    text-align: center;
-    font-weight: 500;
-  }
+  .topbar-center { text-align: center; font-weight: 500; }
 
   .topbar-right {
     display: flex;
@@ -218,15 +215,15 @@
 
   /* ── Header ── */
   .site-header {
-    padding: 80px 0 64px;
+    padding: 72px 0 56px;
     border-bottom: 2px solid var(--border-strong);
   }
 
   .header-grid {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 56px;
-    margin-top: 48px;
+    gap: 48px;
+    margin-top: 40px;
   }
 
   .header-meta {
@@ -250,7 +247,7 @@
 
   /* ── Steps ── */
   .steps-section {
-    padding: 56px 0;
+    padding: 48px 0;
     border-bottom: 2px solid var(--border-strong);
   }
 
@@ -265,17 +262,14 @@
     border-left: 1px solid var(--border);
   }
 
-  .step:first-child {
-    border-left: none;
-    padding-left: 0;
-  }
+  .step:first-child { border-left: none; padding-left: 0; }
 
   .step-num {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
     font-weight: 900;
     letter-spacing: -2px;
     color: var(--border);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     line-height: 1;
   }
 
@@ -352,21 +346,21 @@
 
   button.accent {
     background: var(--accent);
-    color: #faf9f7;
+    color: #faf8f5;
   }
 
   button.accent:hover { background: var(--accent-hover); }
 
   button.buy-btn {
     background: var(--green);
-    color: #faf9f7;
+    color: #faf8f5;
   }
 
   button.buy-btn:hover { opacity: 0.85; }
 
   button.sell-btn {
     background: var(--red);
-    color: #faf9f7;
+    color: #faf8f5;
   }
 
   button.sell-btn:hover { opacity: 0.85; }
@@ -383,10 +377,7 @@
     transition: border-color 0.15s;
   }
 
-  input:focus {
-    outline: none;
-    border-color: var(--text-secondary);
-  }
+  input:focus { outline: none; border-color: var(--text-secondary); }
 
   input:focus-visible {
     outline: 2px solid var(--focus-ring);
@@ -434,10 +425,7 @@
   }
 
   /* ── Tab content ── */
-  .tab-content {
-    padding: 48px 0;
-  }
-
+  .tab-content { padding: 48px 0; }
   .hidden { display: none; }
 
   /* ── Cards ── */
@@ -481,10 +469,7 @@
     margin-bottom: 12px;
   }
 
-  .token-name {
-    font-weight: 700;
-    font-size: 1rem;
-  }
+  .token-name { font-weight: 700; font-size: 1rem; }
 
   .token-symbol {
     color: var(--text-secondary);
@@ -601,13 +586,9 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .trade-side {
-    padding: 24px;
-  }
+  .trade-side { padding: 24px; }
 
-  .trade-side:first-child {
-    border-right: 1px solid var(--border);
-  }
+  .trade-side:first-child { border-right: 1px solid var(--border); }
 
   .trade-side h3 {
     font-size: 0.6875rem;
@@ -662,9 +643,7 @@
     text-transform: uppercase;
   }
 
-  .curve-visual svg {
-    flex-shrink: 0;
-  }
+  .curve-visual svg { flex-shrink: 0; }
 
   /* ── Empty state ── */
   .empty-state {
@@ -718,23 +697,16 @@
     }
 
     .topbar-center { text-align: left; }
-
-    .topbar-right {
-      justify-content: flex-start;
-    }
+    .topbar-right { justify-content: flex-start; }
 
     .header-grid {
       grid-template-columns: 1fr;
       gap: 24px;
     }
 
-    .grid-2, .grid-3 {
-      grid-template-columns: 1fr;
-    }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
 
-    .steps {
-      grid-template-columns: 1fr;
-    }
+    .steps { grid-template-columns: 1fr; }
 
     .step {
       border-left: none;
@@ -742,14 +714,9 @@
       padding: 20px 0;
     }
 
-    .step:first-child {
-      border-top: none;
-      padding-top: 0;
-    }
+    .step:first-child { border-top: none; padding-top: 0; }
 
-    .trade-grid {
-      grid-template-columns: 1fr;
-    }
+    .trade-grid { grid-template-columns: 1fr; }
 
     .trade-side:first-child {
       border-right: none;
@@ -767,9 +734,7 @@
       gap: 12px;
     }
 
-    .tabs {
-      overflow-x: auto;
-    }
+    .tabs { overflow-x: auto; }
 
     .tab {
       padding: 12px 16px;
@@ -802,9 +767,7 @@
     outline-offset: 2px;
   }
 
-  :focus:not(:focus-visible) {
-    outline: none;
-  }
+  :focus:not(:focus-visible) { outline: none; }
 </style>
 </head>
 <body>
@@ -866,7 +829,7 @@
   </div>
 
   <!-- Status -->
-  <div id="statusMsg"></div>
+  <div id="statusMsg" aria-live="polite"></div>
 
   <!-- Tabs -->
   <div class="tabs" role="tablist">
