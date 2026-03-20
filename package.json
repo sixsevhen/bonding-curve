@@ -1,0 +1,17 @@
+{
+  "name": "fair-launch-bonding-curve",
+  "version": "1.0.0",
+  "description": "Fair launch bonding curve protocol on Polkadot Hub EVM",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "deploy": "npx hardhat run scripts/deploy.js --network passetHub"
+  },
+  "keywords": ["polkadot", "bonding-curve", "evm", "defi"],
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "hardhat": "^2.28.6"
+  }
+}

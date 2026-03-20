@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair Launch Protocol — Bonding Curve Token Launcher</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --text: #e0e0e8;
+    --muted: #6b6b80;
+    --accent: #e6007a;
+    --accent2: #552bbf;
+    --green: #00c853;
+    --red: #ff1744;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 30px;
+  }
+  h1 { font-size: 1.4em; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 1.1em; margin-bottom: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+  }
+  button:hover { opacity: 0.85; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button.secondary { background: var(--accent2); }
+  button.sell-btn { background: var(--red); }
+  input, select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.9em;
+    border-radius: 4px;
+    width: 100%;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .grid { display: grid; gap: 12px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  label { font-size: 0.8em; color: var(--muted); margin-bottom: 4px; display: block; }
+  .field { margin-bottom: 12px; }
+  .status { font-size: 0.85em; padding: 8px 12px; border-radius: 4px; margin: 10px 0; }
+  .status.info { background: #1a1a2e; color: #8888ff; }
+  .status.success { background: #0a2a0a; color: var(--green); }
+  .status.error { background: #2a0a0a; color: var(--red); }
+  .token-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .token-card:hover { border-color: var(--accent); }
+  .token-card.selected { border-color: var(--accent); box-shadow: 0 0 12px rgba(230,0,122,0.2); }
+  .token-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .token-name { font-weight: bold; }
+  .token-symbol { color: var(--accent); }
+  .token-stats { display: flex; gap: 20px; font-size: 0.85em; color: var(--muted); }
+  .stat-value { color: var(--text); }
+  .badge { font-size: 0.75em; padding: 2px 8px; border-radius: 10px; }
+  .badge.active { background: #0a2a0a; color: var(--green); }
+  .badge.graduated { background: #2a1a0a; color: #ffa000; }
+  canvas { width: 100%; height: 200px; border-radius: 4px; background: var(--bg); }
+  .actions { display: flex; gap: 10px; margin-top: 12px; }
+  .actions button { flex: 1; }
+  .tabs { display: flex; gap: 0; margin-bottom: 20px; }
+  .tab {
+    padding: 10px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+  .tab:first-child { border-radius: 4px 0 0 4px; }
+  .tab:last-child { border-radius: 0 4px 4px 0; }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .hidden { display: none; }
+  .wallet-info { font-size: 0.85em; color: var(--muted); }
+  .wallet-info span { color: var(--accent); }
+  #statusMsg { min-height: 20px; }
+  .footer { text-align: center; padding: 40px 0 20px; color: var(--muted); font-size: 0.8em; }
+  .empty-state { text-align: center; padding: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1><span>fair</span>launch <span>_</span> protocol</h1>
+    <div>
+      <div class="wallet-info" id="walletInfo">not connected</div>
+      <button id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+    </div>
+  </header>
+
+  <div id="statusMsg"></div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('launches')">Active Launches</div>
+    <div class="tab" onclick="showTab('create')">Create Token</div>
+    <div class="tab" onclick="showTab('trade')">Trade</div>
+  </div>
+
+  <!-- LAUNCHES TAB -->
+  <div id="tab-launches">
+    <h2>Token Launches</h2>
+    <div id="tokenList">
+      <div class="empty-state">Connect wallet and load tokens...</div>
+    </div>
+    <button onclick="loadTokens()" class="secondary" style="margin-top:12px">Refresh</button>
+  </div>
+
+  <!-- CREATE TAB -->
+  <div id="tab-create" class="hidden">
+    <h2>Launch a New Token</h2>
+    <div class="card">
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Token Name</label>
+          <input id="tokenName" placeholder="e.g. Moon Coin" />
+        </div>
+        <div class="field">
+          <label>Token Symbol</label>
+          <input id="tokenSymbol" placeholder="e.g. MOON" />
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <div class="field">
+          <label>Base Price (PAS)</label>
+          <input id="basePrice" type="number" value="0.0001" step="0.0001" />
+        </div>
+        <div class="field">
+          <label>Slope (PAS)</label>
+          <input id="slopeInput" type="number" value="0.0000001" step="0.0000001" />
+        </div>
+        <div class="field">
+          <label>Graduation (PAS)</label>
+          <input id="graduation" type="number" value="100" step="1" />
+        </div>
+      </div>
+      <button onclick="createToken()" style="margin-top:12px;width:100%">Launch Token</button>
+    </div>
+  </div>
+
+  <!-- TRADE TAB -->
+  <div id="tab-trade" class="hidden">
+    <h2>Trade</h2>
+    <div id="tradeSection">
+      <div class="card" id="selectedTokenInfo">
+        <div class="empty-state">Select a token from Active Launches first</div>
+      </div>
+      <div id="tradeControls" class="hidden">
+        <div class="card">
+          <div style="margin-bottom:12px">
+            <canvas id="priceChart"></canvas>
+          </div>
+          <div class="grid grid-2">
+            <div>
+              <h2 style="color:var(--green)">Buy</h2>
+              <div class="field">
+                <label>Amount (PAS)</label>
+                <input id="buyAmount" type="number" placeholder="0.1" step="0.01" />
+              </div>
+              <div id="buyEstimate" style="font-size:0.85em;color:var(--muted);margin-bottom:8px"></div>
+              <button onclick="buyTokens()">Buy Tokens</button>
+            </div>
+            <div>
+              <h2 style="color:var(--red)">Sell</h2>
+              <div class="field">
+                <label>Amount (tokens)</label>
+                <input id="sellAmount" type="number" placeholder="1000" step="100" />
+              </div>
+              <div id="sellEstimate" style="font-size:0.85em;color:var(--muted);margin-bottom:8px"></div>
+              <button class="sell-btn" onclick="sellTokens()">Sell Tokens</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Fair Launch Protocol — Built on Polkadot Hub EVM<br>
+    No presale. No team allocation. Everyone buys on the same curve.
+  </div>
+</div>
+
+<script>
+const FACTORY_ABI = [
+  "function createToken(string,string,uint256,uint256,uint256) returns (address)",
+  "function totalTokens() view returns (uint256)",
+  "function getAllTokens() view returns (address[])",
+  "function allTokens(uint256) view returns (address)",
+  "event TokenLaunched(address indexed token, address indexed creator, string name, string symbol, uint256 basePrice, uint256 slope, uint256 graduationThreshold)"
+];
+
+const TOKEN_ABI = [
+  "function name() view returns (string)",
+  "function symbol() view returns (string)",
+  "function totalSupply() view returns (uint256)",
+  "function balanceOf(address) view returns (uint256)",
+  "function basePrice() view returns (uint256)",
+  "function slope() view returns (uint256)",
+  "function currentPrice() view returns (uint256)",
+  "function graduated() view returns (bool)",
+  "function graduationThreshold() view returns (uint256)",
+  "function creator() view returns (address)",
+  "function getBuyCost(uint256) view returns (uint256)",
+  "function getSellReturn(uint256) view returns (uint256)",
+  "function buy(uint256) payable",
+  "function sell(uint256,uint256)",
+  "event TokensBought(address indexed buyer, uint256 pasPaid, uint256 tokensMinted)",
+  "event TokensSold(address indexed seller, uint256 tokensReturned, uint256 pasReceived)"
+];
+
+// UPDATE THIS after deployment
+let FACTORY_ADDRESS = localStorage.getItem('factoryAddress') || '';
+
+let provider, signer, factory;
+let selectedToken = null;
+let tokens = [];
+
+function showStatus(msg, type = 'info') {
+  const el = document.getElementById('statusMsg');
+  el.innerHTML = `<div class="status ${type}">${msg}</div>`;
+  if (type === 'success') setTimeout(() => el.innerHTML = '', 5000);
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tabs .tab').forEach((t, i) => {
+    t.classList.toggle('active', ['launches','create','trade'][i] === name);
+  });
+  ['launches','create','trade'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+  });
+}
+
+async function connectWallet() {
+  try {
+    if (!window.ethereum) { showStatus('MetaMask not found!', 'error'); return; }
+    provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    signer = await provider.getSigner();
+    const addr = await signer.getAddress();
+    const bal = await provider.getBalance(addr);
+    document.getElementById('walletInfo').innerHTML =
+      `<span>${addr.slice(0,6)}...${addr.slice(-4)}</span> | ${parseFloat(ethers.formatEther(bal)).toFixed(4)} PAS`;
+    document.getElementById('connectBtn').textContent = 'Connected';
+    document.getElementById('connectBtn').disabled = true;
+
+    // Check network
+    const net = await provider.getNetwork();
+    if (Number(net.chainId) !== 420420421) {
+      showStatus('Wrong network! Please switch to Passet Hub Testnet (Chain ID: 420420421)', 'error');
+      try {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{
+            chainId: '0x190AAF85',
+            chainName: 'Passet Hub Testnet',
+            rpcUrls: ['https://testnet-passet-hub-eth-rpc.polkadot.io'],
+            nativeCurrency: { name: 'PAS', symbol: 'PAS', decimals: 18 }
+          }]
+        });
+      } catch(e) { console.log('Could not add network', e); }
+    }
+
+    if (FACTORY_ADDRESS) {
+      factory = new ethers.Contract(FACTORY_ADDRESS, FACTORY_ABI, signer);
+      loadTokens();
+    } else {
+      promptForFactory();
+    }
+  } catch(e) { showStatus('Connection failed: ' + e.message, 'error'); }
+}
+
+function promptForFactory() {
+  const addr = prompt('Enter Factory contract address (deploy first with: npx hardhat run scripts/deploy.js --network passetHub)');
+  if (addr && ethers.isAddress(addr)) {
+    FACTORY_ADDRESS = addr;
+    localStorage.setItem('factoryAddress', addr);
+    factory = new ethers.Contract(FACTORY_ADDRESS, FACTORY_ABI, signer);
+    loadTokens();
+  } else {
+    showStatus('No factory address set. Deploy contracts first, then enter the address.', 'info');
+  }
+}
+
+async function loadTokens() {
+  if (!factory) { showStatus('Connect wallet and set factory address first', 'error'); return; }
+  try {
+    showStatus('Loading tokens...', 'info');
+    const addrs = await factory.getAllTokens();
+    tokens = [];
+    for (const addr of addrs) {
+      const t = new ethers.Contract(addr, TOKEN_ABI, signer);
+      const [name, symbol, supply, price, graduated, threshold, creator] = await Promise.all([
+        t.name(), t.symbol(), t.totalSupply(), t.currentPrice(),
+        t.graduated(), t.graduationThreshold(), t.creator()
+      ]);
+      const balance = await t.balanceOf(await signer.getAddress());
+      const contractBal = await provider.getBalance(addr);
+      tokens.push({ addr, name, symbol, supply, price, graduated, threshold, creator, balance, contractBal, contract: t });
+    }
+    renderTokens();
+    showStatus(`Loaded ${tokens.length} token(s)`, 'success');
+  } catch(e) { showStatus('Failed to load: ' + e.message, 'error'); }
+}
+
+function renderTokens() {
+  const el = document.getElementById('tokenList');
+  if (tokens.length === 0) {
+    el.innerHTML = '<div class="empty-state">No tokens launched yet. Create one!</div>';
+    return;
+  }
+  el.innerHTML = tokens.map((t, i) => `
+    <div class="token-card ${selectedToken === i ? 'selected' : ''}" onclick="selectToken(${i})">
+      <div class="token-header">
+        <div><span class="token-name">${t.name}</span> <span class="token-symbol">$${t.symbol}</span></div>
+        <span class="badge ${t.graduated ? 'graduated' : 'active'}">${t.graduated ? 'GRADUATED' : 'ACTIVE'}</span>
+      </div>
+      <div class="token-stats">
+        <div>Price: <span class="stat-value">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
+        <div>Supply: <span class="stat-value">${parseFloat(ethers.formatEther(t.supply)).toFixed(2)}</span></div>
+        <div>Liquidity: <span class="stat-value">${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} PAS</span></div>
+        <div>Your balance: <span class="stat-value">${parseFloat(ethers.formatEther(t.balance)).toFixed(2)}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectToken(idx) {
+  selectedToken = idx;
+  renderTokens();
+  showTab('trade');
+  renderTradePanel();
+}
+
+function renderTradePanel() {
+  if (selectedToken === null || !tokens[selectedToken]) return;
+  const t = tokens[selectedToken];
+  document.getElementById('selectedTokenInfo').innerHTML = `
+    <div class="token-header">
+      <div><span class="token-name">${t.name}</span> <span class="token-symbol">$${t.symbol}</span></div>
+      <span class="badge ${t.graduated ? 'graduated' : 'active'}">${t.graduated ? 'GRADUATED' : 'ACTIVE'}</span>
+    </div>
+    <div class="token-stats" style="margin-top:8px">
+      <div>Price: <span class="stat-value">${parseFloat(ethers.formatEther(t.price)).toFixed(8)} PAS</span></div>
+      <div>Supply: <span class="stat-value">${parseFloat(ethers.formatEther(t.supply)).toFixed(2)}</span></div>
+      <div>Liquidity: <span class="stat-value">${parseFloat(ethers.formatEther(t.contractBal)).toFixed(4)} PAS</span></div>
+      <div>Your tokens: <span class="stat-value">${parseFloat(ethers.formatEther(t.balance)).toFixed(2)}</span></div>
+      <div>Creator: <span class="stat-value">${t.creator.slice(0,8)}...</span></div>
+    </div>
+  `;
+  document.getElementById('tradeControls').classList.remove('hidden');
+  drawPriceChart(t);
+}
+
+async function drawPriceChart(token) {
+  const canvas = document.getElementById('priceChart');
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 400;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+
+  ctx.fillStyle = '#0a0a0f';
+  ctx.fillRect(0, 0, w, h);
+
+  // Load curve params from contract
+  let baseVal, slopeVal;
+  try {
+    const [bpRaw, slRaw] = await Promise.all([token.contract.basePrice(), token.contract.slope()]);
+    baseVal = Number(ethers.formatEther(bpRaw));
+    slopeVal = Number(ethers.formatEther(slRaw));
+  } catch { baseVal = 0.0001; slopeVal = 0.0000001; }
+
+  const currentSupply = Number(ethers.formatEther(token.supply));
+  const currentPriceNum = Number(ethers.formatEther(token.price));
+  const maxSupply = Math.max(currentSupply * 2, 1000);
+  const points = 100;
+  const pad = 50;
+
+  // Compute price curve points
+  const prices = [];
+  for (let i = 0; i <= points; i++) {
+    const s = (maxSupply * i) / points;
+    const p = baseVal + slopeVal * s;
+    prices.push({ s, p });
+  }
+  const maxP = Math.max(...prices.map(pt => pt.p)) * 1.2;
+
+  // Grid lines
+  ctx.strokeStyle = '#1e1e2e';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = pad + ((h - 2 * pad) * i) / 5;
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
+  }
+
+  // Price curve
+  ctx.strokeStyle = '#e6007a';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  prices.forEach((pt, i) => {
+    const x = pad + ((w - 2 * pad) * pt.s) / maxSupply;
+    const y = h - pad - ((h - 2 * pad) * pt.p) / maxP;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Fill area under curve up to current supply
+  if (currentSupply > 0) {
+    ctx.fillStyle = 'rgba(230,0,122,0.1)';
+    ctx.beginPath();
+    ctx.moveTo(pad, h - pad);
+    for (let i = 0; i <= 50; i++) {
+      const s = (currentSupply * i) / 50;
+      const p = baseVal + slopeVal * s;
+      const x = pad + ((w - 2 * pad) * s) / maxSupply;
+      const y = h - pad - ((h - 2 * pad) * p) / maxP;
+      ctx.lineTo(x, y);
+    }
+    const endX = pad + ((w - 2 * pad) * currentSupply) / maxSupply;
+    ctx.lineTo(endX, h - pad);
+    ctx.closePath();
+    ctx.fill();
+
+    // Current position dot
+    const cy = h - pad - ((h - 2 * pad) * currentPriceNum) / maxP;
+    ctx.fillStyle = '#e6007a';
+    ctx.beginPath();
+    ctx.arc(endX, cy, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '20px monospace';
+    ctx.fillText(`${currentPriceNum.toFixed(6)} PAS`, endX + 14, cy - 10);
+  }
+
+  // Axis labels
+  ctx.fillStyle = '#6b6b80';
+  ctx.font = '18px monospace';
+  ctx.fillText('Supply \u2192', w / 2, h - 10);
+  ctx.save();
+  ctx.translate(14, h / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Price \u2192', 0, 0);
+  ctx.restore();
+}
+
+async function createToken() {
+  if (!factory) { showStatus('Connect wallet first', 'error'); return; }
+  const name = document.getElementById('tokenName').value;
+  const symbol = document.getElementById('tokenSymbol').value;
+  const bp = document.getElementById('basePrice').value;
+  const sl = document.getElementById('slopeInput').value;
+  const grad = document.getElementById('graduation').value;
+
+  if (!name || !symbol) { showStatus('Enter name and symbol', 'error'); return; }
+
+  try {
+    showStatus('Creating token... (confirm in MetaMask)', 'info');
+    const tx = await factory.createToken(
+      name, symbol,
+      ethers.parseEther(bp),
+      ethers.parseEther(sl),
+      ethers.parseEther(grad)
+    );
+    showStatus('Transaction sent, waiting for confirmation...', 'info');
+    await tx.wait();
+    showStatus(`Token ${symbol} launched successfully!`, 'success');
+    loadTokens();
+    showTab('launches');
+  } catch(e) { showStatus('Failed: ' + e.message, 'error'); }
+}
+
+async function buyTokens() {
+  if (selectedToken === null) return;
+  const t = tokens[selectedToken];
+  const amount = document.getElementById('buyAmount').value;
+  if (!amount || parseFloat(amount) <= 0) { showStatus('Enter PAS amount', 'error'); return; }
+
+  try {
+    showStatus('Buying tokens... (confirm in MetaMask)', 'info');
+    const tx = await t.contract.buy(0, { value: ethers.parseEther(amount) });
+    showStatus('Transaction sent...', 'info');
+    await tx.wait();
+    showStatus('Tokens purchased!', 'success');
+    loadTokens();
+    setTimeout(() => renderTradePanel(), 1000);
+  } catch(e) { showStatus('Buy failed: ' + e.message, 'error'); }
+}
+
+async function sellTokens() {
+  if (selectedToken === null) return;
+  const t = tokens[selectedToken];
+  const amount = document.getElementById('sellAmount').value;
+  if (!amount || parseFloat(amount) <= 0) { showStatus('Enter token amount', 'error'); return; }
+
+  try {
+    showStatus('Selling tokens... (confirm in MetaMask)', 'info');
+    const tx = await t.contract.sell(ethers.parseEther(amount), 0);
+    showStatus('Transaction sent...', 'info');
+    await tx.wait();
+    showStatus('Tokens sold!', 'success');
+    loadTokens();
+    setTimeout(() => renderTradePanel(), 1000);
+  } catch(e) { showStatus('Sell failed: ' + e.message, 'error'); }
+}
+
+// Auto-connect if already authorized
+if (window.ethereum) {
+  window.ethereum.request({ method: 'eth_accounts' }).then(accounts => {
+    if (accounts.length > 0) connectWallet();
+  });
+}
+</script>
+</body>
+</html>
